@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import logo from '../assets/logo-2line.png'
+import logo from '../assets/logo2.png'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -48,7 +48,7 @@ export default function Footer() {
                             <img
                                 src={logo}
                                 alt="Mellow Art Australia"
-                                className="footer-logo-img navbar-logo-reversed"
+                                className="footer-logo-img"
                                 style={{ height: '52px', width: 'auto' }}
                             />
                         </div>

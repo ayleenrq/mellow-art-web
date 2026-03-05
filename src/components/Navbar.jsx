@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import gsap from 'gsap'
-import logo from '../assets/logo-1line.png'
+import logo from '../assets/logo2.png'
 import './Navbar.css'
 
 const navLinks = [
