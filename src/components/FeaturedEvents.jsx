@@ -1,6 +1,17 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import art1 from '../assets/asset-mellowart-1.png'
+import art2 from '../assets/asset-mellowart-2.png'
+import art3 from '../assets/asset-mellowart-3.png'
+
+const brandColors = {
+    coral: '#C9615A',
+    pink: '#E8A5A0',
+    sage: '#8EBF9E',
+    powder: '#8BB5C8',
+    sand: '#C4AB96'
+}
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -9,25 +20,22 @@ const events = [
         title: 'Summer Solstice Market',
         date: 'March 15, 2026',
         tag: 'Upcoming',
-        color: '#FF6B4A',
-        image:
-            'https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=600&h=800&fit=crop',
+        color: brandColors.coral,
+        image: art1,
     },
     {
         title: 'Ceramic Collective',
         date: 'April 5, 2026',
         tag: 'Upcoming',
-        color: '#3ECFE0',
-        image:
-            'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&h=800&fit=crop',
+        color: brandColors.pink,
+        image: art2,
     },
     {
         title: 'Makers & Shakers',
         date: 'May 20, 2026',
         tag: 'Coming Soon',
-        color: '#C8FF2E',
-        image:
-            'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&h=800&fit=crop',
+        color: brandColors.powder,
+        image: art3,
     },
 ]
 

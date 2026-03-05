@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import gsap from 'gsap'
+import logo from '../assets/logo-1line.png'
 import './Navbar.css'
 
 const navLinks = [
@@ -136,15 +137,19 @@ export default function Navbar() {
 
         <div className="navbar-inner">
 
-          {/* Logo */}
+          {/* Official brand logo */}
           <a
             href="#"
             ref={logoRef}
             className="navbar-logo"
             onClick={e => handleNavClick(e, '#')}
-            aria-label="Mellow Art — home"
+            aria-label="Mellow Art Australia — home"
           >
-            MELLOW<span className="logo-dot">✦</span>
+            <img
+              src={logo}
+              alt="Mellow Art Australia"
+              className="navbar-logo-img"
+            />
           </a>
 
           {/* Desktop nav */}
@@ -203,7 +208,12 @@ export default function Navbar() {
       >
         {/* Menu close strip at top — mirrors the header */}
         <div className="mob-header">
-          <span className="mob-logo hand">MELLOW✦</span>
+          <img
+            src={logo}
+            alt="Mellow Art Australia"
+            className="navbar-logo-img"
+            style={{ height: '40px', width: 'auto' }}
+          />
           <button
             className="mob-close"
             onClick={() => setMenuOpen(false)}

@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import art1 from '../assets/asset-mellowart-1.png'
+import art2 from '../assets/asset-mellowart-2.png'
+import art3 from '../assets/asset-mellowart-3.png'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -12,9 +15,9 @@ const EVENTS = [
         tag: 'Craft & Textiles',
         date: 'Jul 2025',
         stat: '480 attendees',
-        accent: '#FF2D78',
-        bg: '#1A0D11',
-        image: 'https://images.unsplash.com/photo-1541367777708-7905fe3296c0?w=900&h=1200&fit=crop',
+        accent: '#C9615A',   // coral
+        bg: '#1A1210',
+        image: art1,
         desc: 'Woollen wonders, hand-thrown pots and warm community.',
     },
     {
@@ -23,9 +26,9 @@ const EVENTS = [
         tag: 'Mixed Media',
         date: 'Oct 2025',
         stat: '720 attendees',
-        accent: '#FFDD00',
-        bg: '#12110A',
-        image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=900&h=1200&fit=crop',
+        accent: '#E8A5A0',   // dusty-pink
+        bg: '#19130E',
+        image: art2,
         desc: 'Colour explosions, bold prints and botanical installations.',
     },
     {
@@ -34,9 +37,9 @@ const EVENTS = [
         tag: 'Urban Arts',
         date: 'Nov 2025',
         stat: '560 attendees',
-        accent: '#3ECFE0',
-        bg: '#081214',
-        image: 'https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=900&h=1200&fit=crop',
+        accent: '#8BB5C8',   // powder
+        bg: '#0D1218',
+        image: art3,
         desc: 'The city after dark — neon murals and late-night ceramics.',
     },
     {
@@ -45,9 +48,9 @@ const EVENTS = [
         tag: 'All Disciplines',
         date: 'Dec 2025',
         stat: '1,200 attendees',
-        accent: '#C8FF2E',
-        bg: '#0D1208',
-        image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900&h=1200&fit=crop',
+        accent: '#8EBF9E',   // sage
+        bg: '#0D1410',
+        image: art1,
         desc: 'The biggest Mellow Art celebration of the year.',
     },
     {
@@ -56,9 +59,9 @@ const EVENTS = [
         tag: 'Community',
         date: 'May 2025',
         stat: '1,800 attendees',
-        accent: '#FF6B4A',
-        bg: '#120B08',
-        image: 'https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=900&h=1200&fit=crop',
+        accent: '#C4AB96',   // sand
+        bg: '#16120E',
+        image: art2,
         desc: "Melbourne's streets became a gallery for one weekend.",
     },
 ]
@@ -260,8 +263,8 @@ export default function EventsScrollReveal() {
                     || panel.style.getPropertyValue('--accent')
                 ScrollTrigger.create({
                     trigger: panel, containerAnimation: hScroll, start: 'left 55%',
-                    onEnter: () => gsap.to(cursor, { background: panel.style.getPropertyValue('--accent') || '#FF2D78', duration: 0.4, ease: 'power2.out' }),
-                    onEnterBack: () => gsap.to(cursor, { background: panel.style.getPropertyValue('--accent') || '#FF2D78', duration: 0.4, ease: 'power2.out' }),
+                    onEnter: () => gsap.to(cursor, { background: panel.style.getPropertyValue('--accent') || '#C9615A', duration: 0.4, ease: 'power2.out' }),
+                    onEnterBack: () => gsap.to(cursor, { background: panel.style.getPropertyValue('--accent') || '#C9615A', duration: 0.4, ease: 'power2.out' }),
                 })
             })
 
@@ -360,7 +363,7 @@ export default function EventsScrollReveal() {
                     {/* Outro panel */}
                     <div className="esr-outro">
                         <div className="esr-outro-inner">
-                            <span className="esr-outro-star diko-star diko-star--slow" aria-hidden="true">✦</span>
+                            <span className="esr-outro-star brand-star brand-star--slow" aria-hidden="true">✦</span>
                             <span className="esr-outro-label hand">That's a wrap</span>
                             <p className="esr-outro-sub">More events coming 2026 →</p>
                             <a href="#contact" className="esr-outro-btn">Stay in the loop</a>

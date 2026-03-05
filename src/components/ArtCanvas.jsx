@@ -15,16 +15,16 @@ import { useEffect, useRef } from 'react'
   - Canvas 2d with compositing modes for paint depth
 */
 
-// Mellow Art brand palette
+// Mellow Art brand palette — strictly from brand guide (muted tones only)
 const PALETTE = [
-    { r: 232, g: 93, b: 47 }, // --color-primary (warm orange)
-    { r: 255, g: 107, b: 74 }, // --color-accent  (bright coral)
-    { r: 62, g: 207, b: 224 }, // --color-electric (cyan)
-    { r: 200, g: 255, b: 46 }, // --color-lime    (electric lime)
-    { r: 255, g: 245, b: 225 }, // --color-cream   (warm white)
-    { r: 148, g: 52, b: 18 }, // deep burnt sienna
-    { r: 255, g: 165, b: 90 }, // warm amber
-    { r: 20, g: 180, b: 200 }, // deep teal
+    { r: 201, g: 97,  b: 90  }, // --color-coral      (muted coral-rose)
+    { r: 232, g: 165, b: 160 }, // --color-dusty-pink (soft blush)
+    { r: 142, g: 191, b: 158 }, // --color-sage       (muted sage green)
+    { r: 139, g: 181, b: 200 }, // --color-powder     (powder blue)
+    { r: 196, g: 171, b: 150 }, // --color-sand       (warm taupe)
+    { r: 245, g: 237, b: 224 }, // --color-cream      (warm white)
+    { r: 168, g: 80,  b: 74  }, // deep coral (darker shade)
+    { r: 110, g: 155, b: 130 }, // deep sage (darker shade)
 ]
 
 function lerp(a, b, t) { return a + (b - a) * t }

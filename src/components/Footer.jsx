@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import logo from '../assets/logo-2line.png'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -44,7 +45,12 @@ export default function Footer() {
                 <div className="footer-content">
                     <div className="footer-brand">
                         <div className="footer-logo">
-                            MELLOW<span style={{ color: 'var(--color-accent)' }}>.</span>
+                            <img
+                                src={logo}
+                                alt="Mellow Art Australia"
+                                className="footer-logo-img navbar-logo-reversed"
+                                style={{ height: '52px', width: 'auto' }}
+                            />
                         </div>
                         <p>
                             Melbourne's most vibrant creative community. Where art, makers,

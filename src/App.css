@@ -23,13 +23,19 @@
   top: 0;
   left: 0;
   width: 100%;
-  z-index: var(--z-navbar);
-  /* py shrinks from 1.2rem→0.7rem as user scrolls */
-  padding: 1.2rem var(--space-lg);
-  /* Primary transition: position + padding + opacity */
-  transition:
-    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1000;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 1.25rem 0;
+  background: transparent;
+  backdrop-filter: blur(0px);
+}
+
+.navbar.scrolled {
+  padding: 0.85rem 0;
+  background: rgba(var(--color-ink-rgb), 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(var(--color-cream-rgb), 0.05);
+  box-shadow: var(--shadow-md);
 }
 
 /* ── Slide the header up when scrolling down ── */
@@ -38,6 +44,7 @@
 }
 
 /* ── Padding compresses once scrolled ── */
+/* This rule is now superseded by the new .navbar.scrolled rule above, but keeping it as per instruction to not remove unrelated edits. */
 .navbar.scrolled {
   padding: 0.7rem var(--space-lg);
 }
@@ -46,7 +53,7 @@
 .navbar-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(10, 10, 10, 0.82);
+  background: rgba(20, 17, 15, 0.90);
   backdrop-filter: blur(18px) saturate(1.4);
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
   border-bottom: 1px solid rgba(255, 245, 225, 0.07);
@@ -71,8 +78,8 @@
   height: 2px;
   background: linear-gradient(90deg,
       transparent 0%,
-      var(--color-accent) 30%,
-      var(--color-hot-pink) 60%,
+      var(--color-coral) 30%,
+      var(--color-dusty-pink) 60%,
       transparent 100%);
   opacity: 0.6;
 }
@@ -92,9 +99,8 @@
 .navbar-progress-fill {
   height: 100%;
   width: var(--scroll-pct, 0%);
-  background: var(--color-yellow);
+  background: var(--color-coral);
   border-radius: 0 2px 2px 0;
-  box-shadow: 0 0 10px rgba(255, 221, 0, 0.5);
   transform-origin: left;
   transition: width 0.1s linear;
 }
@@ -110,46 +116,29 @@
   z-index: 1;
 }
 
-/* ── Logo ── */
+/* ── Logo (SVG mark) ── */
 .navbar-logo {
-  font-family: var(--font-handdrawn);
-  font-weight: 800;
-  font-size: 1.9rem;
-  color: var(--color-cream);
-  letter-spacing: 0.02em;
-  text-shadow: 3px 3px 0 var(--color-accent);
-  /* Opacity starts at 0 — GSAP animates it in on load */
-  opacity: 0;
-  will-change: opacity, transform;
-  transition:
-    font-size 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    text-shadow 0.3s ease;
   display: flex;
   align-items: center;
-  gap: 0.15em;
+  opacity: 0;
+  /* GSAP animates in */
+  will-change: opacity, transform;
+  transition: opacity 0.25s ease;
 }
 
-.navbar-logo:hover {
-  text-shadow: 4px 4px 0 var(--color-hot-pink);
+.navbar-logo-svg {
+  height: 48px;
+  width: auto;
+  transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
 }
 
-.logo-dot {
-  display: inline-block;
-  font-size: 0.8em;
-  color: var(--color-yellow);
-  line-height: 1;
-  animation: colorPop 4s ease-in-out infinite;
-  /* subtle wobble on logo hover */
-  transition: transform 0.3s var(--ease-bounce);
+.navbar-logo:hover .navbar-logo-svg {
+  opacity: 0.8;
 }
 
-.navbar-logo:hover .logo-dot {
-  transform: rotate(30deg) scale(1.2);
-}
-
-/* Logo shrinks a touch when scrolled */
-.navbar.scrolled .navbar-logo {
-  font-size: 1.55rem;
+/* Logo shrinks slightly when scrolled */
+.navbar.scrolled .navbar-logo-svg {
+  height: 36px;
 }
 
 /* ── Desktop nav pills layout ── */
@@ -162,31 +151,43 @@
 /* ── Pill link — BVN core interaction ── */
 .nav-pill {
   position: relative;
-  font-family: var(--font-body);
+  font-family: 'Outfit', sans-serif;
   font-weight: 500;
   font-size: 0.92rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: rgba(255, 245, 225, 0.75);
-  /* Pill shape with transparent bg + translucent border */
-  padding: 0.45rem 1.05rem;
+  text-transform: none;
+  /* Title Case */
+  letter-spacing: 0.04em;
+  color: rgba(var(--color-cream-rgb), 0.7);
+  padding: 0.45rem 1.1rem;
   border-radius: var(--radius-full);
   border: 1.5px solid transparent;
-  /* Opacity starts at 0 — GSAP staggers in on load */
   opacity: 0;
   will-change: opacity, transform;
-  transition:
-    color 0.25s ease,
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
 }
 
-.nav-pill:hover {
-  color: var(--color-cream);
-  background: rgba(255, 245, 225, 0.1);
-  border-color: rgba(255, 245, 225, 0.18);
+.nav-pill:hover,
+.nav-pill.nav-pill--active {
+  color: var(--color-white);
+  background: rgba(var(--color-cream-rgb), 0.08);
+  border-color: rgba(var(--color-cream-rgb), 0.12);
+}
+
+.nav-pill-dot {
+  position: absolute;
+  bottom: 0.3rem;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  width: 4px;
+  height: 4px;
+  background: var(--color-coral);
+  border-radius: 50%;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.nav-pill.nav-pill--active .nav-pill-dot {
+  transform: translateX(-50%) scale(1);
 }
 
 /* Active dot indicator — BVN-style small circle below active link */
@@ -198,8 +199,8 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--color-yellow);
-  box-shadow: 0 0 6px rgba(255, 221, 0, 0.7);
+  background: var(--color-coral);
+  box-shadow: 0 0 6px rgba(201, 97, 90, 0.7);
   transition: transform 0.3s var(--ease-bounce);
   pointer-events: none;
 }
@@ -219,24 +220,23 @@
   display: none !important;
 }
 
-/* ── CTA pill — filled yellow ── */
+/* ── CTA pill — filled coral, white text ── */
 .navbar-cta {
-  background: var(--color-yellow) !important;
-  color: var(--color-dark) !important;
-  border: 2px solid var(--color-dark) !important;
-  box-shadow: 3px 3px 0 var(--color-dark) !important;
-  padding: 0.5rem 1.2rem !important;
+  background: var(--color-coral) !important;
+  color: var(--color-white) !important;
+  border: 2px solid var(--color-coral) !important;
+  padding: 0.55rem 1.3rem !important;
+  border-radius: var(--radius-full);
   transition:
     transform 0.2s var(--ease-bounce),
-    box-shadow 0.2s var(--ease-bounce),
     background 0.2s ease !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
 }
 
 .navbar-cta:hover {
-  transform: translate(-2px, -2px) !important;
-  box-shadow: 5px 5px 0 var(--color-dark) !important;
-  background: var(--color-lime) !important;
+  transform: translateY(-2px) !important;
+  background: var(--color-ink) !important;
+  border-color: var(--color-ink) !important;
 }
 
 /* ── Hamburger button ── */
@@ -315,7 +315,7 @@
   font-family: var(--font-handdrawn);
   font-size: 1.8rem;
   color: var(--color-cream);
-  text-shadow: 3px 3px 0 var(--color-accent);
+  text-shadow: 3px 3px 0 var(--color-coral);
   letter-spacing: 0.02em;
   user-select: none;
 }
@@ -385,7 +385,7 @@
 
 .mob-link:hover,
 .mob-link--active {
-  color: var(--color-yellow);
+  color: var(--color-coral);
 }
 
 /* CTA at bottom of mobile menu */
@@ -404,7 +404,7 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--color-dark);
-  background: var(--color-yellow);
+  background: var(--color-coral);
   padding: 1rem 2rem;
   border-radius: var(--radius-full);
   border: 2px solid var(--color-dark);
@@ -471,7 +471,7 @@ main {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: var(--color-accent);
+  background: var(--color-coral);
   opacity: 0.35;
   pointer-events: none;
   z-index: 9999;
@@ -492,7 +492,7 @@ main {
 .cs-blob-1 {
   width: 600px;
   height: 600px;
-  background: rgba(232, 93, 47, 0.12);
+  background: rgba(201, 97, 90, 0.12);
   top: -160px;
   right: -180px;
 }
@@ -500,7 +500,7 @@ main {
 .cs-blob-2 {
   width: 480px;
   height: 480px;
-  background: rgba(62, 207, 224, 0.1);
+  background: rgba(139, 181, 200, 0.1);
   bottom: -100px;
   left: -120px;
 }
@@ -539,7 +539,7 @@ main {
 }
 
 .cs-headline-outline {
-  -webkit-text-stroke: 3px var(--color-primary);
+  -webkit-text-stroke: 3px var(--color-coral);
   color: transparent;
 }
 
@@ -579,18 +579,18 @@ main {
   font-family: var(--font-handdrawn);
   font-weight: 800;
   font-size: clamp(2rem, 4vw, 3.5rem);
-  color: var(--color-primary);
+  color: var(--color-coral);
   line-height: 1;
   letter-spacing: 0.01em;
   transition: all 0.3s ease;
 }
 
 .cs-stat:nth-child(2) .cs-stat-num {
-  color: var(--color-hot-pink);
+  color: var(--color-dusty-pink);
 }
 
 .cs-stat:nth-child(3) .cs-stat-num {
-  color: var(--color-violet);
+  color: var(--color-ink);
 }
 
 .cs-stat-num:hover {
@@ -632,7 +632,7 @@ main {
 }
 
 .cs-tile:focus-visible {
-  outline: 2px solid var(--tile-color, var(--color-accent));
+  outline: 2px solid var(--tile-color, var(--color-coral));
   outline-offset: -2px;
 }
 
@@ -640,7 +640,7 @@ main {
 .cs-tile-fill {
   position: absolute;
   inset: 0;
-  background: var(--tile-color, var(--color-accent));
+  background: var(--tile-color, var(--color-coral));
   opacity: 0;
   transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
@@ -659,7 +659,7 @@ main {
   top: 15%;
   bottom: 15%;
   width: 3px;
-  background: var(--tile-color, var(--color-accent));
+  background: var(--tile-color, var(--color-coral));
   transform: scaleY(0);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   border-radius: 2px;
@@ -686,8 +686,8 @@ main {
 }
 
 .cs-tile-label {
-  font-family: var(--font-);
-  font-weight: 800;
+  font-family: var(--font-bold);
+  font-weight: 700;
   font-size: 1.1rem;
   color: var(--color-dark);
   letter-spacing: 0.01em;
@@ -695,7 +695,7 @@ main {
 }
 
 .cs-tile:hover .cs-tile-label {
-  color: var(--tile-color, var(--color-accent));
+  color: var(--tile-color, var(--color-coral));
 }
 
 .cs-tile-count {
@@ -717,7 +717,7 @@ main {
 }
 
 .cs-tile:hover .cs-tile-arrow {
-  color: var(--tile-color, var(--color-accent));
+  color: var(--tile-color, var(--color-coral));
   transform: translate(0, 0);
 }
 
@@ -732,7 +732,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 1rem;
   text-transform: uppercase;
@@ -740,14 +740,14 @@ main {
   padding: 1rem 2.2rem;
   border-radius: var(--radius-full);
   background: var(--color-dark);
-  color: var(--color-yellow);
+  color: var(--color-coral);
   border: 3px solid var(--color-dark);
-  box-shadow: 4px 4px 0 var(--color-hot-pink);
+  box-shadow: 4px 4px 0 var(--color-dusty-pink);
   transition: all 0.2s var(--ease-bounce);
 }
 
 .cs-cta-btn:hover {
-  background: var(--color-hot-pink);
+  background: var(--color-dusty-pink);
   color: var(--color-white);
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 var(--color-dark);
@@ -953,14 +953,14 @@ main {
 /* Spinning star element */
 .hero-star {
   font-size: 1.8rem;
-  color: var(--color-yellow);
+  color: var(--color-coral);
   display: inline-block;
-  filter: drop-shadow(0 0 12px rgba(255, 221, 0, 0.6));
+  filter: drop-shadow(0 0 12px rgba(201, 97, 90, 0.6));
 }
 
 .hero-star-slow {
   display: inline-block;
-  filter: drop-shadow(0 0 10px rgba(200, 255, 46, 0.5));
+  filter: drop-shadow(0 0 10px rgba(142, 191, 158, 0.5));
 }
 
 /* ── hero content — split layout ── */
@@ -997,24 +997,30 @@ main {
 
 .collage-card {
   position: absolute;
-  inset: 0;
-  border-radius: 22px;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(1rem, 2vw, 1.5rem);
   overflow: hidden;
   box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.48),
-    0 2px 8px rgba(0, 0, 0, 0.28),
-    /* colored glow */
-    0 0 0 3px rgba(255, 107, 74, 0.3);
+    var(--shadow-lg),
+    0 12px 32px rgba(0, 0, 0, 0.35);
   cursor: pointer;
+  background: var(--color-ink);
+  transition: transform 0.6s var(--ease-out), filter 0.3s ease, box-shadow 0.3s ease;
+  transform-origin: center center;
+  border: 1px solid rgba(var(--color-cream-rgb), 0.08);
   will-change: transform, opacity;
   user-select: none;
 }
 
 .collage-card:hover {
+  filter: brightness(1.1) saturate(1.05);
+  border-color: rgba(var(--color-coral-rgb), 0.3);
   box-shadow:
-    0 16px 56px rgba(255, 45, 120, 0.4),
-    0 4px 16px rgba(0, 0, 0, 0.3),
-    0 0 0 4px var(--color-hot-pink);
+    0 16px 56px rgba(var(--color-coral-rgb), 0.3),
+    var(--shadow-lg);
 }
 
 .collage-card img {
@@ -1078,7 +1084,7 @@ main {
 }
 
 .card-dot-0 {
-  background: var(--color-yellow);
+  background: var(--color-coral);
   width: 18px;
   border-radius: 3px;
 }
@@ -1090,30 +1096,14 @@ main {
   perspective: 800px;
 }
 
-.hero-eyebrow {
-  font-family: var(--font-);
-  font-weight: 800;
-  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
-  color: var(--color-yellow);
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  margin-bottom: var(--space-md);
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
 
-.hero-eyebrow span {
-  animation: colorPop 3s ease-in-out infinite;
-  animation-delay: var(--delay, 0s);
-}
 
 .hero-eyebrow span:last-child {
   --delay: 1.5s;
 }
 
 .hero-title {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: clamp(4rem, 8.5vw, 9.5rem);
   line-height: 0.9;
@@ -1130,14 +1120,11 @@ main {
 }
 
 .hero-word:hover {
-  color: var(--color-yellow);
-  text-shadow: 5px 5px 0 rgba(255, 221, 0, 0.25);
-  animation: wobble 0.6s ease forwards;
+  color: var(--color-dusty-pink);
 }
 
 .hero-word-accent {
-  color: var(--color-hot-pink);
-  text-shadow: 4px 4px 0 rgba(255, 45, 120, 0.2);
+  color: var(--color-dusty-pink);
 }
 
 .hero-outline {
@@ -1153,7 +1140,7 @@ main {
 }
 
 .hero-outline:hover {
-  -webkit-text-stroke-color: var(--color-yellow);
+  -webkit-text-stroke-color: var(--color-coral);
   animation: wobble 0.6s ease forwards;
 }
 
@@ -1191,19 +1178,19 @@ main {
   transform: rotate(-3deg) scale(1.08);
 }
 
-.hero-tag-pink {
-  color: var(--color-hot-pink);
-  background: rgba(255, 45, 120, 0.12);
+.hero-tag-powder {
+  color: var(--color-powder);
+  background: rgba(139, 181, 200, 0.12);
 }
 
-.hero-tag-yellow {
-  color: var(--color-yellow);
-  background: rgba(255, 221, 0, 0.12);
+.hero-tag-coral {
+  color: var(--color-coral);
+  background: rgba(201, 97, 90, 0.12);
 }
 
-.hero-tag-lime {
-  color: var(--color-lime);
-  background: rgba(200, 255, 46, 0.12);
+.hero-tag-sage {
+  color: var(--color-sage);
+  background: rgba(142, 191, 158, 0.12);
 }
 
 /* ── CTA BUTTONS ── */
@@ -1217,7 +1204,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 1.05rem;
   text-transform: uppercase;
@@ -1231,16 +1218,15 @@ main {
 }
 
 .hero-cta-primary {
-  background: var(--color-yellow);
-  color: var(--color-dark);
-  border-color: var(--color-dark);
-  box-shadow: 4px 4px 0 var(--color-dark);
+  background: var(--color-coral);
+  color: var(--color-white);
+  border-color: var(--color-coral);
 }
 
 .hero-cta-primary:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--color-dark);
-  background: var(--color-lime);
+  transform: translateY(-3px);
+  background: var(--color-ink);
+  border-color: var(--color-ink);
 }
 
 .cta-arrow {
@@ -1260,10 +1246,9 @@ main {
 }
 
 .hero-cta-secondary:hover {
-  border-color: var(--color-hot-pink);
-  color: var(--color-hot-pink);
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 var(--color-hot-pink);
+  border-color: var(--color-dusty-pink);
+  color: var(--color-dusty-pink);
+  transform: translateY(-2px);
 }
 
 /* ── SCROLL INDICATOR — removed ── */
@@ -1360,12 +1345,12 @@ main {
 
 /* ===== MARQUEE ===== */
 .marquee-section {
+  padding: var(--space-xl) 0;
+  background: var(--color-ink);
   overflow: hidden;
-  background: var(--color-dark);
-  padding: var(--space-sm) 0;
-  position: relative;
-  border-top: 4px solid rgba(255, 245, 225, 0.06);
-  border-bottom: 4px solid rgba(255, 245, 225, 0.06);
+  border-top: 1px solid rgba(var(--color-cream-rgb), 0.06);
+  border-bottom: 1px solid rgba(var(--color-cream-rgb), 0.06);
+  user-select: none;
 }
 
 .marquee-track {
@@ -1387,7 +1372,7 @@ main {
 }
 
 .marquee-item {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: clamp(1.8rem, 3.5vw, 3rem);
   color: var(--color-cream);
@@ -1401,7 +1386,7 @@ main {
 }
 
 .marquee-item:hover {
-  color: var(--color-yellow);
+  color: var(--color-coral);
 }
 
 .marquee-emoji {
@@ -1410,8 +1395,8 @@ main {
 }
 
 .marquee-section.alt {
-  background: var(--color-hot-pink);
-  border-color: var(--color-hot-pink);
+  background: var(--color-coral);
+  border-color: var(--color-coral);
 }
 
 .marquee-section.alt .marquee-item {
@@ -1456,7 +1441,7 @@ main {
 }
 
 .about-heading {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: clamp(3rem, 6vw, 5.5rem);
   line-height: 1.05;
@@ -1465,7 +1450,7 @@ main {
 }
 
 .about-heading .highlight {
-  color: var(--color-hot-pink);
+  color: var(--color-dusty-pink);
   display: inline-block;
   position: relative;
 }
@@ -1492,7 +1477,7 @@ main {
 .about-blob-1 {
   width: 400px;
   height: 400px;
-  background: var(--color-hot-pink);
+  background: var(--color-dusty-pink);
   opacity: 0.08;
   top: -120px;
   right: -100px;
@@ -1501,7 +1486,7 @@ main {
 .about-blob-2 {
   width: 320px;
   height: 320px;
-  background: var(--color-electric);
+  background: var(--color-powder);
   opacity: 0.1;
   bottom: -80px;
   left: -80px;
@@ -1510,7 +1495,7 @@ main {
 .about-blob-3 {
   width: 250px;
   height: 250px;
-  background: var(--color-yellow);
+  background: var(--color-coral);
   opacity: 0.12;
   top: 40%;
   left: 40%;
@@ -1529,7 +1514,7 @@ main {
 .about-spin-1 {
   top: 8%;
   right: 5%;
-  color: var(--color-hot-pink);
+  color: var(--color-dusty-pink);
   opacity: 0.6;
   font-size: 4rem;
 }
@@ -1537,7 +1522,7 @@ main {
 .about-spin-2 {
   bottom: 10%;
   left: 8%;
-  color: var(--color-yellow);
+  color: var(--color-coral);
   opacity: 0.55;
   font-size: 2.5rem;
 }
@@ -1569,20 +1554,20 @@ main {
 }
 
 .stat-number {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: clamp(2.5rem, 5vw, 4rem);
-  color: var(--color-primary);
+  color: var(--color-coral);
   line-height: 1;
   transition: color 0.3s ease;
 }
 
 .stat-item:nth-child(2) .stat-number {
-  color: var(--color-hot-pink);
+  color: var(--color-dusty-pink);
 }
 
 .stat-item:nth-child(3) .stat-number {
-  color: var(--color-violet);
+  color: var(--color-ink);
 }
 
 .stat-number:hover {
@@ -1590,12 +1575,15 @@ main {
 }
 
 .stat-label {
-  font-family: var(--font-bold);
-  font-size: 0.9rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
   color: var(--color-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  text-transform: none;
+  /* Title Case */
+  letter-spacing: 0.08em;
   margin-top: 0.3rem;
+  opacity: 0.8;
 }
 
 @media (max-width: 768px) {
@@ -1626,25 +1614,23 @@ main {
 }
 
 .section-header h2 {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   color: var(--color-cream);
   margin-bottom: var(--space-sm);
   font-size: clamp(3rem, 6vw, 6rem);
   line-height: 1;
   letter-spacing: 0.01em;
-  text-shadow: 4px 4px 0 rgba(255, 107, 74, 0.25);
 }
 
 .section-header p {
-  color: rgba(255, 245, 225, 0.6);
+  color: rgba(245, 237, 224, 0.6);
   max-width: 500px;
   margin: 0 auto;
 }
 
 .section-header.dark h2 {
   color: var(--color-dark);
-  text-shadow: 3px 3px 0 rgba(255, 45, 120, 0.2);
 }
 
 .section-header.dark p {
@@ -1706,17 +1692,18 @@ main {
   font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  text-transform: none;
+  /* Title Case from JSX */
+  letter-spacing: 0.06em;
   padding: 0.3rem 0.8rem;
   border-radius: var(--radius-full);
-  background: var(--color-accent);
+  background: var(--color-coral);
   color: var(--color-white);
   margin-bottom: var(--space-xs);
 }
 
 .event-card-title {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 1.5rem;
   color: var(--color-white);
@@ -1786,7 +1773,7 @@ main {
 .pe-blob-1 {
   width: 600px;
   height: 600px;
-  background: var(--color-primary);
+  background: var(--color-coral);
   top: -200px;
   right: -200px;
 }
@@ -1794,7 +1781,7 @@ main {
 .pe-blob-2 {
   width: 500px;
   height: 500px;
-  background: var(--color-electric);
+  background: var(--color-powder);
   bottom: -180px;
   left: -180px;
 }
@@ -1810,25 +1797,25 @@ main {
   font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: var(--color-accent);
-  background: rgba(232, 93, 47, 0.15);
-  border: 1px solid rgba(232, 93, 47, 0.3);
+  text-transform: none;
+  /* Title Case from JSX */
+  letter-spacing: 0.14em;
+  color: var(--color-coral);
+  background: rgba(201, 97, 90, 0.15);
+  border: 1px solid rgba(201, 97, 90, 0.3);
   padding: 0.35rem 1.1rem;
   border-radius: var(--radius-full);
   margin-bottom: var(--space-md);
 }
 
 .pe-title {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: clamp(2.8rem, 6vw, 5rem);
   line-height: 0.95;
   letter-spacing: 0.01em;
   color: var(--color-cream);
   margin-bottom: var(--space-sm);
-  text-shadow: 4px 4px 0 rgba(255, 45, 120, 0.15);
 }
 
 .pe-subtitle {
@@ -1861,16 +1848,14 @@ main {
 
 .pe-card:hover {
   transform: translateY(-10px);
-  background: rgba(255, 245, 225, 0.07);
-  border-color: var(--pe-accent, var(--color-accent));
-  box-shadow:
-    0 24px 48px rgba(0, 0, 0, 0.35),
-    0 0 32px -8px var(--pe-accent, var(--color-accent));
+  background: rgba(245, 237, 224, 0.07);
+  border-color: var(--pe-accent, var(--color-coral));
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
 }
 
 .pe-card-strip {
   height: 4px;
-  background: var(--pe-accent, var(--color-accent));
+  background: var(--pe-accent, var(--color-coral));
   width: 100%;
   transition: height 0.3s var(--ease-out);
 }
@@ -1903,14 +1888,15 @@ main {
   font-family: var(--font-body);
   font-size: 0.68rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--pe-accent, var(--color-accent));
+  text-transform: none;
+  /* Title Case from JSX */
+  letter-spacing: 0.08em;
+  color: var(--pe-accent, var(--color-coral));
   opacity: 0.85;
 }
 
 .pe-card-name {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 1.15rem;
   line-height: 1.15;
@@ -1958,14 +1944,15 @@ main {
   font-weight: 800;
   font-size: 1.5rem;
   line-height: 1;
-  color: var(--pe-accent, var(--color-accent));
+  color: var(--pe-accent, var(--color-coral));
   letter-spacing: -0.02em;
 }
 
 .pe-attendees-label {
   font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  text-transform: none;
+  /* Sentence case */
+  letter-spacing: 0.06em;
   color: rgba(255, 245, 225, 0.35);
 }
 
@@ -1976,7 +1963,7 @@ main {
 }
 
 .pe-card:hover .pe-card-arrow {
-  color: var(--pe-accent, var(--color-accent));
+  color: var(--pe-accent, var(--color-coral));
   transform: translateX(4px);
 }
 
@@ -2023,21 +2010,22 @@ main {
   border-radius: var(--radius-full);
   border: 1.5px solid rgba(255, 245, 225, 0.2);
   color: var(--color-cream);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  text-transform: none;
+  /* Title Case from JS */
+  letter-spacing: 0.04em;
   transition: all var(--transition-fast);
   cursor: pointer;
   background: transparent;
 }
 
 .filter-btn:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  border-color: var(--color-coral);
+  color: var(--color-coral);
 }
 
 .filter-btn.active {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+  background: var(--color-coral);
+  border-color: var(--color-coral);
   color: var(--color-white);
 }
 
@@ -2094,7 +2082,7 @@ main {
 }
 
 .artist-overlay-info h4 {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   color: var(--color-cream);
   font-size: 1.1rem;
@@ -2103,9 +2091,10 @@ main {
 
 .artist-overlay-info span {
   font-size: 0.8rem;
-  color: var(--color-accent);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  color: var(--color-coral);
+  text-transform: none;
+  /* Title Case */
+  letter-spacing: 0.04em;
 }
 
 .artist-info {
@@ -2113,7 +2102,7 @@ main {
 }
 
 .artist-name {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 1rem;
   color: var(--color-cream);
@@ -2122,8 +2111,9 @@ main {
 .artist-discipline {
   font-size: 0.8rem;
   color: var(--color-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  text-transform: none;
+  /* Title Case */
+  letter-spacing: 0.04em;
 }
 
 @media (max-width: 1024px) {
@@ -2163,7 +2153,7 @@ main {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: clamp(8rem, 22vw, 18rem);
   color: rgba(255, 245, 225, 0.025);
@@ -2191,29 +2181,31 @@ main {
 }
 
 .md-eyebrow {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: var(--color-yellow);
+  text-transform: none;
+  /* Title Case */
+  letter-spacing: 0.12em;
+  color: var(--color-coral);
   margin-bottom: var(--space-md);
 }
 
 .md-title {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: clamp(3.2rem, 7vw, 6.5rem);
   color: var(--color-cream);
   line-height: 0.92;
   letter-spacing: 0.01em;
-  text-transform: uppercase;
+  text-transform: none;
+  /* Title Case */
 }
 
 /* italic outline word */
 .md-title-italic {
   font-style: normal;
-  -webkit-text-stroke: 3px var(--color-hot-pink);
+  -webkit-text-stroke: 3px var(--color-dusty-pink);
   color: transparent;
   display: block;
 }
@@ -2243,8 +2235,8 @@ main {
   display: flex;
   align-items: center;
   gap: 2px;
-  background: rgba(255, 245, 225, 0.06);
-  border: 1px solid rgba(255, 245, 225, 0.1);
+  background: rgba(196, 171, 150, 0.05);
+  border: 1px solid rgba(196, 171, 150, 0.15);
   border-radius: var(--radius-full);
   padding: 4px;
   flex-wrap: wrap;
@@ -2255,7 +2247,7 @@ main {
   position: absolute;
   top: 4px;
   bottom: 4px;
-  background: var(--color-accent);
+  background: var(--color-coral);
   border-radius: var(--radius-full);
   transition:
     left 0.38s cubic-bezier(0.16, 1, 0.3, 1),
@@ -2272,8 +2264,9 @@ main {
   font-family: var(--font-body);
   font-weight: 500;
   font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
+  text-transform: none;
+  /* Title Case */
+  letter-spacing: 0.04em;
   color: rgba(255, 245, 225, 0.55);
   background: transparent;
   border: none;
@@ -2310,8 +2303,8 @@ main {
 .md-search {
   width: 100%;
   padding: 0.7rem 1.2rem 0.7rem 2.8rem;
-  background: rgba(255, 245, 225, 0.06);
-  border: 1px solid rgba(255, 245, 225, 0.1);
+  background: rgba(196, 171, 150, 0.05);
+  border: 1px solid rgba(196, 171, 150, 0.15);
   border-radius: var(--radius-full);
   font-family: var(--font-body);
   font-size: 0.85rem;
@@ -2321,23 +2314,24 @@ main {
 }
 
 .md-search::placeholder {
-  color: rgba(255, 245, 225, 0.3);
+  color: var(--color-muted);
 }
 
 .md-search:focus {
-  border-color: rgba(255, 107, 74, 0.5);
-  background: rgba(255, 245, 225, 0.08);
+  border-color: var(--color-coral);
+  background: rgba(196, 171, 150, 0.08);
 }
 
 /* count pill */
 .md-count-pill {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  text-transform: none;
+  /* Title Case */
+  letter-spacing: 0.08em;
   color: var(--color-dark);
-  background: var(--color-lime);
+  background: var(--color-sage);
   padding: 0.4rem 1rem;
   border-radius: var(--radius-full);
   white-space: nowrap;
@@ -2355,9 +2349,11 @@ main {
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: rgba(255, 245, 225, 0.25);
+  text-transform: none;
+  /* Title Case */
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  opacity: 0.6;
 }
 
 /* ── maker row ── */
@@ -2388,7 +2384,7 @@ main {
   inset: 0;
   left: 0;
   background: linear-gradient(90deg,
-      rgba(255, 107, 74, 0.06) 0%,
+      rgba(201, 97, 90, 0.06) 0%,
       transparent 70%);
   transform: scaleX(0);
   transform-origin: left;
@@ -2409,7 +2405,7 @@ main {
   top: 20%;
   bottom: 20%;
   width: 2px;
-  background: var(--row-accent, var(--color-accent));
+  background: var(--row-accent, var(--color-coral));
   border-radius: 2px;
   transform: scaleY(0);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2426,15 +2422,16 @@ main {
 }
 
 .maker-row-num {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 0.85rem;
-  color: rgba(255, 245, 225, 0.2);
-  transition: color 0.25s ease;
+  color: var(--color-muted);
+  opacity: 0.35;
+  transition: all 0.25s ease;
 }
 
 .maker-row:hover .maker-row-num {
-  color: var(--row-accent, var(--color-accent));
+  color: var(--row-accent, var(--color-coral));
 }
 
 /* name block */
@@ -2446,7 +2443,7 @@ main {
 }
 
 .maker-row-name {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: clamp(1rem, 1.5vw, 1.2rem);
   color: var(--color-cream);
@@ -2459,18 +2456,20 @@ main {
 }
 
 .maker-row:hover .maker-row-name {
-  color: var(--row-accent, var(--color-accent));
+  color: var(--row-accent, var(--color-coral));
 }
 
 .maker-row-featured {
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.6rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--color-dark);
-  background: var(--color-lime);
-  padding: 0.2rem 0.55rem;
+  text-transform: none;
+  /* Title Case */
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+  background: var(--color-sage);
+  /* Official brand sage */
+  padding: 0.2rem 0.6rem;
   border-radius: var(--radius-full);
   white-space: nowrap;
   flex-shrink: 0;
@@ -2480,13 +2479,16 @@ main {
   font-family: var(--font-body);
   font-weight: 500;
   font-size: 0.82rem;
-  color: var(--row-accent, var(--color-accent));
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  color: var(--row-accent, var(--color-coral));
+  text-transform: none;
+  /* Title Case from JSX */
+  letter-spacing: 0.04em;
   white-space: nowrap;
+  opacity: 0.85;
 }
 
 /* tags */
+/* This rule is now superseded by the new .hero-tag rule above, but keeping it as per instruction to not remove unrelated edits. */
 .maker-row-tags {
   display: flex;
   gap: 0.35rem;
@@ -2496,9 +2498,10 @@ main {
 .maker-row-tag {
   font-size: 0.7rem;
   font-weight: 500;
-  color: rgba(255, 245, 225, 0.45);
-  background: rgba(255, 245, 225, 0.06);
-  border: 1px solid rgba(255, 245, 225, 0.1);
+  color: var(--color-sand);
+  background: rgba(196, 171, 150, 0.08);
+  /* Brand Sand tint */
+  border: 1px solid rgba(196, 171, 150, 0.15);
   border-radius: var(--radius-full);
   padding: 0.2rem 0.6rem;
   white-space: nowrap;
@@ -2506,8 +2509,9 @@ main {
 }
 
 .maker-row:hover .maker-row-tag {
-  color: rgba(255, 245, 225, 0.7);
-  border-color: rgba(255, 245, 225, 0.18);
+  color: var(--color-cream);
+  border-color: var(--row-accent, var(--color-coral));
+  background: rgba(245, 237, 224, 0.04);
 }
 
 /* location */
@@ -2528,20 +2532,25 @@ main {
 /* markets */
 .maker-row-markets {
   font-size: 0.78rem;
-  color: rgba(255, 245, 225, 0.3);
+  color: var(--color-muted);
   white-space: nowrap;
   transition: color 0.25s ease;
 }
 
 .maker-row-markets strong {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 1rem;
-  color: rgba(255, 245, 225, 0.7);
+  color: var(--color-cream);
+  transition: color 0.25s ease;
+}
+
+.maker-row:hover .maker-row-markets strong {
+  color: var(--row-accent, var(--color-coral));
 }
 
 .maker-row:hover .maker-row-markets {
-  color: rgba(255, 245, 225, 0.55);
+  color: var(--color-sand);
 }
 
 /* arrow */
@@ -2553,8 +2562,8 @@ main {
 }
 
 .maker-row:hover .maker-row-arrow {
-  color: var(--row-accent, var(--color-accent));
-  transform: translate(0, 0);
+  color: var(--row-accent, var(--color-coral));
+  transform: translateX(4px);
 }
 
 /* ── empty state ── */
@@ -2573,23 +2582,23 @@ main {
 }
 
 .md-clear-btn {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding: 0.75rem 2rem;
   border-radius: var(--radius-full);
-  border: 1.5px solid rgba(255, 107, 74, 0.5);
-  color: var(--color-accent);
+  border: 1.5px solid rgba(201, 97, 90, 0.5);
+  color: var(--color-coral);
   background: transparent;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .md-clear-btn:hover {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+  background: var(--color-coral);
+  border-color: var(--color-coral);
   color: var(--color-white);
 }
 
@@ -2615,14 +2624,14 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   padding: 0.9rem 2rem;
   border-radius: var(--radius-full);
-  background: var(--color-accent);
+  background: var(--color-coral);
   color: var(--color-white);
   transition: all 0.3s var(--ease-out);
   white-space: nowrap;
@@ -2630,7 +2639,7 @@ main {
 }
 
 .md-apply-btn:hover {
-  background: var(--color-lime);
+  background: var(--color-sage);
   color: var(--color-dark);
   transform: scale(1.04);
 }
@@ -2737,7 +2746,7 @@ main {
   font-size: 0.82rem;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  color: var(--color-hot-pink);
+  color: var(--color-dusty-pink);
 }
 
 /* Heading words — each is a separate span for GSAP */
@@ -2802,12 +2811,12 @@ main {
   background: var(--color-dark);
   color: var(--color-cream);
   transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 var(--color-hot-pink);
+  box-shadow: 3px 3px 0 var(--color-dusty-pink);
 }
 
 /* Active state — yellow pill with offset shadow */
 .art-filter-btn--active {
-  background: var(--color-yellow);
+  background: var(--color-coral);
   color: var(--color-dark);
   border-color: var(--color-dark);
   box-shadow: 3px 3px 0 var(--color-dark);
@@ -2815,7 +2824,7 @@ main {
 }
 
 .art-filter-btn--active:hover {
-  background: var(--color-yellow);
+  background: var(--color-coral);
   color: var(--color-dark);
   box-shadow: 5px 5px 0 var(--color-dark);
   transform: translate(-2px, -2px);
@@ -2848,13 +2857,10 @@ main {
   overflow: hidden;
   aspect-ratio: 3 / 4;
   border: 3px solid var(--color-dark);
-  box-shadow: 4px 4px 0 var(--color-dark);
-  transition: box-shadow 0.2s var(--ease-bounce), transform 0.2s var(--ease-bounce);
 }
 
 .art-card:hover .art-card-img-wrap {
-  box-shadow: 6px 6px 0 var(--card-accent, var(--color-hot-pink));
-  transform: translate(-2px, -2px);
+  transform: translateY(-4px);
 }
 
 .art-card-img {
@@ -2869,7 +2875,7 @@ main {
 .art-card-overlay {
   position: absolute;
   inset: 0;
-  background: var(--card-accent, var(--color-hot-pink));
+  background: var(--card-accent, var(--color-dusty-pink));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2904,7 +2910,7 @@ main {
   position: absolute;
   top: 0.6rem;
   left: 0.6rem;
-  background: var(--card-accent, var(--color-yellow));
+  background: var(--card-accent, var(--color-coral));
   color: var(--color-dark);
   font-family: var(--font-bold);
   font-size: 0.62rem;
@@ -2980,7 +2986,7 @@ main {
    ============================================= */
 
 .contact {
-  background: var(--color-yellow);
+  background: var(--color-coral);
   position: relative;
   overflow: hidden;
   padding: var(--space-5xl) 0;
@@ -2992,7 +2998,7 @@ main {
   inset: auto 0 -0.15em -2%;
   font-family: var(--font-handdrawn);
   font-size: clamp(8rem, 22vw, 18rem);
-  color: rgba(14, 14, 14, 0.05);
+  color: rgba(var(--color-ink-rgb), 0.05);
   text-transform: uppercase;
   white-space: nowrap;
   pointer-events: none;
@@ -3025,7 +3031,7 @@ main {
 
 /* Heading — each word is a separate span for GSAP */
 .c2-heading {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: clamp(3.5rem, 7vw, 7rem);
   line-height: 0.92;
@@ -3075,12 +3081,12 @@ main {
   padding: 1rem 1.5rem;
   border: 3px solid var(--color-dark);
   border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.95);
   color: var(--color-dark);
   font-family: var(--font-body);
   font-size: 1rem;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
 .newsletter-input::placeholder {
@@ -3088,29 +3094,27 @@ main {
 }
 
 .newsletter-input:focus {
-  border-color: var(--color-hot-pink);
-  box-shadow: 4px 4px 0 var(--color-hot-pink);
+  border-color: var(--color-dusty-pink);
 }
 
 .newsletter-btn {
   padding: 1rem 2rem;
   border-radius: var(--radius-full);
   background: var(--color-dark);
-  color: var(--color-yellow);
-  font-family: var(--font-);
+  color: var(--color-white);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   cursor: pointer;
   border: 3px solid var(--color-dark);
-  box-shadow: 4px 4px 0 var(--color-hot-pink);
   transition: all 0.2s var(--ease-bounce);
   white-space: nowrap;
 }
 
 .newsletter-btn:hover {
-  background: var(--color-hot-pink);
+  background: var(--color-dusty-pink);
   color: var(--color-cream);
   box-shadow: 6px 6px 0 var(--color-dark);
   transform: translate(-2px, -2px);
@@ -3147,9 +3151,8 @@ main {
 
 .c2-social-tag:hover {
   background: var(--color-dark);
-  color: var(--color-yellow);
-  transform: translate(-2px, -2px);
-  box-shadow: 3px 3px 0 var(--color-hot-pink);
+  color: var(--color-coral);
+  transform: translateY(-2px);
 }
 
 /* ── Right visual: next-market card ── */
@@ -3169,8 +3172,7 @@ main {
   gap: 1rem;
   position: relative;
   overflow: hidden;
-  box-shadow: 8px 8px 0 var(--color-hot-pink);
-  border: 3px solid var(--color-dark);
+  border: 3px solid var(--color-coral);
   width: 100%;
   max-width: 380px;
 }
@@ -3183,7 +3185,7 @@ main {
   right: -60px;
   width: 200px;
   height: 200px;
-  background: var(--color-hot-pink);
+  background: var(--color-dusty-pink);
   border-radius: 50%;
   filter: blur(80px);
   opacity: 0.3;
@@ -3199,15 +3201,14 @@ main {
 .c2-visual-date {
   font-family: var(--font-handdrawn);
   font-size: clamp(2.5rem, 5vw, 4rem);
-  color: var(--color-yellow);
+  color: var(--color-coral);
   line-height: 1;
-  text-shadow: 3px 3px 0 rgba(255, 45, 120, 0.35);
 }
 
 .c2-visual-location {
   font-family: var(--font-body);
   font-size: 0.95rem;
-  color: rgba(255, 245, 225, 0.55);
+  color: rgba(245, 237, 224, 0.55);
   line-height: 1.4;
 }
 
@@ -3220,11 +3221,10 @@ main {
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--color-dark);
-  background: var(--color-yellow);
+  background: var(--color-coral);
   padding: 0.7rem 1.5rem;
   border-radius: var(--radius-full);
   border: 2px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 3px 3px 0 rgba(255, 255, 255, 0.15);
   transition: all 0.2s var(--ease-bounce);
   width: fit-content;
 }
@@ -3273,7 +3273,7 @@ main {
 
 /* Giant bottom banner text */
 .footer-big-text {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: clamp(4rem, 12vw, 11rem);
   color: rgba(255, 245, 225, 0.035);
@@ -3303,22 +3303,22 @@ main {
 
 /* Animated footer logo */
 .footer-brand .footer-logo {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 2.2rem;
   color: var(--color-cream);
-  text-shadow: 3px 3px 0 var(--color-hot-pink);
+  text-shadow: 3px 3px 0 var(--color-dusty-pink);
   letter-spacing: 0.02em;
   transition: text-shadow 0.3s ease;
 }
 
 .footer-brand .footer-logo:hover {
-  text-shadow: 5px 5px 0 var(--color-yellow);
+  text-shadow: 5px 5px 0 var(--color-coral);
 }
 
 /* Column headings use bold display */
 .footer-column h4 {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 0.82rem;
   color: rgba(255, 245, 225, 0.4);
@@ -3340,7 +3340,7 @@ main {
 }
 
 .footer-column a:hover {
-  color: var(--color-yellow);
+  color: var(--color-coral);
   transform: translateX(4px);
 }
 
@@ -3377,11 +3377,11 @@ main {
 }
 
 .footer-socials a:hover {
-  background: var(--color-yellow);
+  background: var(--color-coral);
   border-color: var(--color-dark);
   color: var(--color-dark);
   transform: translateY(-4px) rotate(-8deg);
-  box-shadow: 3px 3px 0 var(--color-hot-pink);
+  box-shadow: 3px 3px 0 var(--color-dusty-pink);
 }
 
 @media (max-width: 768px) {
@@ -3438,16 +3438,16 @@ main {
 }
 
 .newsletter-input:focus {
-  border-color: var(--color-hot-pink);
-  box-shadow: 4px 4px 0 var(--color-hot-pink);
+  border-color: var(--color-dusty-pink);
+  box-shadow: 4px 4px 0 var(--color-dusty-pink);
 }
 
 .newsletter-btn {
   padding: 1rem 2rem;
   border-radius: var(--radius-full);
   background: var(--color-dark);
-  color: var(--color-yellow);
-  font-family: var(--font-);
+  color: var(--color-coral);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 1rem;
   text-transform: uppercase;
@@ -3456,11 +3456,11 @@ main {
   border: 3px solid var(--color-dark);
   transition: all 0.2s var(--ease-bounce);
   white-space: nowrap;
-  box-shadow: 4px 4px 0 var(--color-hot-pink);
+  box-shadow: 4px 4px 0 var(--color-dusty-pink);
 }
 
 .newsletter-btn:hover {
-  background: var(--color-hot-pink);
+  background: var(--color-dusty-pink);
   border-color: var(--color-dark);
   box-shadow: 6px 6px 0 var(--color-dark);
   transform: translate(-2px, -2px);
@@ -3497,7 +3497,7 @@ main {
 .contact-shape:nth-child(2) {
   width: 140px;
   height: 140px;
-  background: rgba(200, 255, 46, 0.3);
+  background: rgba(142, 191, 158, 0.3);
   top: 30%;
   right: 0;
   animation-delay: -2s;
@@ -3507,7 +3507,7 @@ main {
 .contact-shape:nth-child(3) {
   width: 100px;
   height: 100px;
-  background: rgba(62, 207, 224, 0.25);
+  background: rgba(139, 181, 200, 0.25);
   bottom: 0;
   left: 20%;
   animation-delay: -4s;
@@ -3515,7 +3515,7 @@ main {
 
 .contact-big-text {
   position: absolute;
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 5rem;
   color: rgba(14, 14, 14, 0.06);
@@ -3564,7 +3564,7 @@ main {
 }
 
 .footer-big-text {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: clamp(4rem, 12vw, 10rem);
   color: rgba(255, 245, 225, 0.035);
@@ -3592,16 +3592,16 @@ main {
 }
 
 .footer-brand .footer-logo {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 2rem;
   color: var(--color-cream);
-  text-shadow: 3px 3px 0 var(--color-hot-pink);
+  text-shadow: 3px 3px 0 var(--color-dusty-pink);
   letter-spacing: 0.02em;
 }
 
 .footer-column h4 {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: 0.9rem;
   color: var(--color-cream);
@@ -3620,7 +3620,7 @@ main {
 }
 
 .footer-column a:hover {
-  color: var(--color-yellow);
+  color: var(--color-coral);
 }
 
 .footer-bottom {
@@ -3654,8 +3654,8 @@ main {
 }
 
 .footer-socials a:hover {
-  background: var(--color-yellow);
-  border-color: var(--color-yellow);
+  background: var(--color-coral);
+  border-color: var(--color-coral);
   color: var(--color-dark);
   transform: translateY(-3px) rotate(-5deg);
   box-shadow: 3px 3px 0 var(--color-dark);
@@ -3717,17 +3717,15 @@ main {
   position: fixed;
   top: 0;
   left: 0;
-  /* GSAP drives x/y transform */
   transform: translate(-50%, -50%);
   width: auto;
   height: auto;
-  padding: 0.75rem 1.5rem;
-  background: #FF2D78;
-  /* starts hot-pink; GSAP changes per panel */
+  padding: 0.75rem 1.6rem;
+  background: var(--color-coral);
+  /* Brand Primary */
   border-radius: var(--radius-full);
-  /* comic-book offset border */
-  border: 3px solid rgba(0, 0, 0, 0.6);
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+  border: 1.5px solid rgba(var(--color-ink-rgb), 0.2);
+  box-shadow: var(--shadow-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3741,12 +3739,13 @@ main {
 }
 
 .esr-cursor-label {
-  font-family: var(--font-bold);
-  font-size: 0.88rem;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--color-dark);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: none;
+  /* Title Case - Set in JS */
+  letter-spacing: 0.04em;
+  color: var(--color-ink);
   white-space: nowrap;
   user-select: none;
   line-height: 1;
@@ -3798,21 +3797,23 @@ main {
 }
 
 .esr-intro-label {
-  font-family: var(--font-bold);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: rgba(255, 245, 225, 0.5);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: none;
+  /* Title Case */
+  letter-spacing: 0.12em;
+  color: rgba(var(--color-cream-rgb), 0.4);
 }
 
 .esr-intro-title {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: clamp(2.2rem, 4vw, 3.5rem);
   color: var(--color-cream);
   line-height: 0.95;
   letter-spacing: 0.01em;
-  text-shadow: 3px 3px 0 rgba(255, 45, 120, 0.25);
+  text-shadow: none;
 }
 
 .esr-hud-right {
@@ -3834,15 +3835,21 @@ main {
 }
 
 .esr-counter-current {
-  font-family: var(--font-handdrawn);
-  font-size: 2rem;
-  color: var(--color-cream);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 2.5rem;
+  color: var(--color-coral);
   line-height: 1;
   transition: all 0.3s ease;
 }
 
 .esr-counter-sep {
   opacity: 0.4;
+}
+
+/* ── Progress bar ── */
+.esr-progress {
+  width: 120px;
 }
 
 /* ── Progress bar ── */
@@ -3856,11 +3863,11 @@ main {
 
 .esr-progress-fill {
   height: 100%;
-  background: var(--color-yellow);
+  background: var(--color-coral);
   border-radius: 2px;
   transform: scaleX(0);
   transform-origin: left center;
-  box-shadow: 0 0 8px rgba(255, 221, 0, 0.5);
+  box-shadow: 0 0 8px rgba(201, 97, 90, 0.5);
 }
 
 /* ── Viewport + Track ── */
@@ -3893,7 +3900,7 @@ main {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: clamp(14rem, 28vw, 26rem);
   color: rgba(255, 245, 225, 0.035);
@@ -3941,10 +3948,10 @@ main {
   top: 10%;
   bottom: 10%;
   width: 5px;
-  background: var(--accent, var(--color-accent));
+  background: var(--accent, var(--color-coral));
   border-radius: 4px 0 0 4px;
   z-index: 2;
-  box-shadow: 0 0 20px 4px var(--accent, var(--color-accent));
+  box-shadow: 0 0 20px 4px var(--accent, var(--color-coral));
 }
 
 /* ── Text content half ── */
@@ -3962,11 +3969,12 @@ main {
   position: absolute;
   top: 2.5rem;
   right: 3rem;
-  font-family: var(--font-handdrawn);
-  font-size: 1.2rem;
-  color: var(--accent, var(--color-accent));
-  opacity: 0.9;
-  letter-spacing: 0.05em;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--accent, var(--color-coral));
+  opacity: 0.6;
+  letter-spacing: 0.12em;
 }
 
 /* ── Meta block ── */
@@ -3977,12 +3985,13 @@ main {
 }
 
 .esr-panel-tag {
-  font-family: var(--font-bold);
-  font-size: 0.82rem;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: var(--accent, var(--color-accent));
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: none;
+  /* Title Case */
+  letter-spacing: 0.12em;
+  color: var(--accent, var(--color-coral));
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -3993,12 +4002,12 @@ main {
   display: inline-block;
   width: 24px;
   height: 2px;
-  background: var(--accent, var(--color-accent));
+  background: var(--accent, var(--color-coral));
   border-radius: 2px;
 }
 
 .esr-panel-name {
-  font-family: var(--font-);
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: clamp(3.5rem, 6vw, 6.5rem);
   line-height: 0.92;
@@ -4054,7 +4063,7 @@ main {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--color-dark);
-  background: var(--accent, var(--color-yellow));
+  background: var(--accent, var(--color-coral));
   padding: 0.8rem 1.8rem;
   border-radius: var(--radius-full);
   border: 3px solid rgba(255, 255, 255, 0.15);
@@ -4128,7 +4137,7 @@ main {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--color-dark);
-  background: var(--color-yellow);
+  background: var(--color-coral);
   padding: 1rem 2.2rem;
   border-radius: var(--radius-full);
   border: 3px solid rgba(0, 0, 0, 0.2);
@@ -4263,4 +4272,972 @@ main {
   .esr-progress {
     width: 80px;
   }
+}
+
+/* =====================================================
+   BRAND REFINEMENTS — Concept 01 "Vibe Code" Update
+   Mellow Art colour system corrections + hierarchy
+   ===================================================== */
+
+/* ── navbar logo IMG sizing fix ── */
+.navbar-logo-img {
+  height: 48px;
+  width: auto;
+  transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
+}
+
+.navbar.scrolled .navbar-logo-img {
+  height: 36px;
+}
+
+/* ── Hero eyebrow — restoring styles removed by PS script ── */
+.hero-eyebrow {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(0.8rem, 1vw, 0.95rem);
+  color: rgba(245, 237, 224, 0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ── Hero card glow — muted coral, not hot-pink ── */
+.collage-card {
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    0 0 0 2px rgba(201, 97, 90, 0.2);
+}
+
+.collage-card:hover {
+  box-shadow:
+    0 16px 48px rgba(201, 97, 90, 0.25),
+    0 4px 16px rgba(0, 0, 0, 0.3),
+    0 0 0 3px var(--color-coral);
+}
+
+/* ── Hero tags — brand palette only ── */
+.hero-tag-coral {
+  color: var(--color-coral);
+  background: rgba(201, 97, 90, 0.12);
+  border-color: var(--color-coral);
+}
+
+.hero-tag-sage {
+  color: var(--color-sage);
+  background: rgba(142, 191, 158, 0.12);
+  border-color: var(--color-sage);
+}
+
+.hero-tag-powder {
+  color: var(--color-powder);
+  background: rgba(139, 181, 200, 0.12);
+  border-color: var(--color-powder);
+}
+
+/* ── Hero CTA — brand coral ── */
+.hero-cta-primary {
+  background: var(--color-coral);
+  color: var(--color-white);
+  border-color: var(--color-coral);
+}
+
+.hero-cta-primary:hover {
+  transform: translateY(-3px);
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  box-shadow: none;
+}
+
+.hero-cta-secondary:hover {
+  border-color: var(--color-dusty-pink);
+  color: var(--color-dusty-pink);
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+/* ── Section headings — Title Case (not CAPS unless hero/footer) ── */
+.section-header h2 {
+  text-transform: none;
+  letter-spacing: -0.01em;
+  text-shadow: none;
+}
+
+.section-header p {
+  color: rgba(245, 237, 224, 0.55);
+}
+
+.section-header.dark h2 {
+  text-shadow: none;
+}
+
+/* ── About heading — Title Case ── */
+.about-heading {
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+/* ── Statistics colours — brand palette ── */
+.cs-stat-num,
+.stat-number {
+  color: var(--color-coral);
+}
+
+.cs-stat:nth-child(2) .cs-stat-num,
+.stat-item:nth-child(2) .stat-number {
+  color: var(--color-sage);
+}
+
+.cs-stat:nth-child(3) .cs-stat-num,
+.stat-item:nth-child(3) .stat-number {
+  color: var(--color-powder);
+}
+
+/* ── Footer — keep CAPS, brand-aligned ── */
+.footer-big-text {
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.footer-logo {
+  text-transform: uppercase;
+}
+
+/* ── About blob — replace electric/pink with brand tones ── */
+.about-blob-1 {
+  background: var(--color-coral);
+  opacity: 0.07;
+}
+
+.about-blob-2 {
+  background: var(--color-powder);
+  opacity: 0.09;
+}
+
+.about-blob-3 {
+  background: var(--color-sage);
+  opacity: 0.1;
+}
+
+/* ── Past events blobs ── */
+.pe-blob-1 {
+  background: var(--color-coral);
+  opacity: 0.1;
+}
+
+.pe-blob-2 {
+  background: var(--color-powder);
+  opacity: 0.08;
+}
+
+/* ── Creative showcase tile colours ── */
+.cs-cta-btn {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  border-color: var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-coral);
+}
+
+.cs-cta-btn:hover {
+  background: var(--color-coral);
+  color: var(--color-white);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+/* ── Marquee alt (coral strip) ── */
+.marquee-section.alt {
+  background: var(--color-coral);
+  border-color: var(--color-coral);
+}
+
+.marquee-section.alt .marquee-item {
+  color: var(--color-white);
+}
+
+.marquee-section.alt .marquee-item:hover {
+  color: rgba(245, 237, 224, 0.7);
+}
+
+/* ── Spinning stars — brand coral/sage/powder ── */
+.about-spin-1 {
+  color: var(--color-coral);
+  opacity: 0.5;
+}
+
+.about-spin-2 {
+  color: var(--color-sage);
+  opacity: 0.5;
+}
+
+/* ── ESR progress bar — brand coral ── */
+.esr-progress-fill {
+  background: var(--color-coral);
+  box-shadow: none;
+}
+
+.card-dot-0 {
+  background: var(--color-coral);
+}
+
+
+/* =======================================================================
+   BOLD · DYNAMIC · PLAYFUL — Brand-Constrained Design System
+   Airborne Studio / ThreeSixtyEight energy within Mellow Art palette
+   Applied as overrides — takes precedence over legacy styles above
+   ======================================================================= */
+
+/* ── Brand Variables (Unified) ── */
+:root {
+  --color-coral: #C9615A;
+  --color-coral-rgb: 201, 97, 90;
+  --color-dusty-pink: #E8A5A0;
+  --color-dusty-pink-rgb: 232, 165, 160;
+  --color-sage: #8EBF9E;
+  --color-sage-rgb: 142, 191, 158;
+  --color-powder: #8BB5C8;
+  --color-powder-rgb: 139, 181, 200;
+  --color-sand: #C4AB96;
+  --color-sand-rgb: 196, 171, 150;
+  --color-ink: #1F1F1F;
+  --color-ink-rgb: 31, 31, 31;
+  --color-cream: #F5EDE0;
+  --color-cream-rgb: 245, 237, 224;
+  --color-white: #FFFFFF;
+  --color-muted: #7A7068;
+
+  /* Refined Shadow System */
+  --shadow-sm: 0 2px 8px rgba(var(--color-ink-rgb), 0.3);
+  --shadow-md: 0 8px 32px rgba(var(--color-ink-rgb), 0.45);
+  --shadow-lg: 0 16px 48px rgba(var(--color-ink-rgb), 0.6);
+  --shadow-accent: 0 12px 32px rgba(var(--color-coral-rgb), 0.15);
+}
+
+/* ===================================================================
+   NAVBAR — Refined, bold
+   =================================================================== */
+.navbar {
+  padding: 1.4rem var(--space-lg);
+}
+
+.navbar.scrolled {
+  padding: 0.75rem var(--space-lg);
+}
+
+.navbar-backdrop {
+  background: rgba(20, 17, 15, 0.92);
+  backdrop-filter: blur(22px) saturate(1.1);
+  -webkit-backdrop-filter: blur(22px) saturate(1.1);
+  border-bottom: 1px solid rgba(245, 237, 224, 0.05);
+}
+
+.navbar.scrolled .navbar-backdrop::after {
+  height: 1px;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(201, 97, 90, 0.5) 35%,
+      rgba(232, 165, 160, 0.7) 65%,
+      transparent 100%);
+  opacity: 1;
+}
+
+.navbar-progress-fill {
+  background: var(--color-coral);
+  box-shadow: none;
+}
+
+.navbar-logo-img {
+  height: 52px;
+  width: auto;
+  transition: height 0.4s var(--ease-out), opacity 0.25s ease;
+}
+
+.navbar-logo:hover .navbar-logo-img {
+  opacity: 0.8;
+}
+
+.navbar.scrolled .navbar-logo-img {
+  height: 40px;
+}
+
+/* Reversed white version for dark backgrounds */
+.navbar-logo-reversed {
+  filter: brightness(0) invert(1);
+}
+
+.nav-pill {
+  font-weight: 500;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  color: rgba(245, 237, 224, 0.65);
+}
+
+.nav-pill:hover {
+  color: var(--color-cream);
+  background: rgba(245, 237, 224, 0.08);
+  border-color: rgba(245, 237, 224, 0.14);
+}
+
+.nav-pill--active {
+  color: var(--color-cream);
+  background: rgba(201, 97, 90, 0.12);
+  border-color: rgba(201, 97, 90, 0.3);
+}
+
+.nav-pill-dot {
+  background: var(--color-coral);
+  box-shadow: none;
+}
+
+.navbar-cta {
+  background: var(--color-coral) !important;
+  color: var(--color-white) !important;
+  border: 2px solid var(--color-coral) !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  padding: 0.55rem 1.4rem !important;
+  letter-spacing: 0.05em;
+}
+
+.navbar-cta:hover {
+  background: var(--color-ink) !important;
+  border-color: var(--color-ink) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: none !important;
+}
+
+.mob-link {
+  font-weight: 800;
+}
+
+.mob-link:hover,
+.mob-link--active {
+  color: var(--color-coral);
+}
+
+.mob-cta {
+  background: var(--color-coral);
+  color: var(--color-white);
+  border-color: var(--color-coral);
+  box-shadow: none;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.mob-cta:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+/* ===================================================================
+   HERO — Bold, dynamic dark section
+   =================================================================== */
+.hero {
+  background: var(--color-ink);
+}
+
+/* Background canvas overlay — keep subtle */
+.art-canvas-overlay {
+  background:
+    radial-gradient(ellipse 55% 75% at 25% 55%, rgba(20, 17, 15, 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 70% at 75% 50%, rgba(20, 17, 15, 0.2) 0%, transparent 70%),
+    linear-gradient(to top, rgba(20, 17, 15, 0.75) 0%, transparent 45%),
+    linear-gradient(to bottom, rgba(20, 17, 15, 0.4) 0%, transparent 28%);
+}
+
+/* Eyebrow — refined label */
+.hero-eyebrow {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: clamp(0.72rem, 0.9vw, 0.85rem);
+  color: rgba(var(--color-cream-rgb), 0.35);
+  text-transform: none;
+  /* Title Case */
+  letter-spacing: 0.12em;
+  margin-bottom: var(--space-xs);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: rgba(var(--color-coral-rgb), 0.6);
+  border-radius: 1px;
+}
+
+/* Hero title — refined, bold, strong hierarchy */
+.hero-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: clamp(5rem, 13.5vw, 12.5rem);
+  line-height: 0.76;
+  letter-spacing: -0.05em;
+  color: var(--color-cream);
+  margin-bottom: var(--space-xl);
+  text-transform: uppercase;
+  margin-top: -0.1em;
+  /* Bleed top word slightly */
+}
+
+.hero-title-line {
+  display: block;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.hero-title-accent {
+  color: var(--color-coral);
+  margin: -0.05em 0;
+  display: block;
+  z-index: 10;
+}
+
+/* Consistent, controlled outline variant if needed for depth */
+.hero-title-outline {
+  -webkit-text-stroke: 1.5px rgba(var(--color-cream-rgb), 0.7);
+  color: transparent;
+  display: block;
+}
+
+/* Hero subtitle */
+.hero-sub {
+  font-weight: 400;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  color: rgba(var(--color-cream-rgb), 0.55);
+  max-width: 460px;
+  line-height: 1.8;
+  margin-bottom: var(--space-md);
+}
+
+/* Hero tags — brand pill stickers */
+.hero-tags {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-xl);
+}
+
+.hero-tag {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-full);
+  border: 1.5px solid currentColor;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  /* Title Case */
+  transition: all 0.25s var(--ease-bounce);
+  cursor: default;
+}
+
+.hero-tag:hover {
+  transform: rotate(-2deg) scale(1.06);
+}
+
+.hero-tag-coral {
+  color: var(--color-coral);
+  background: rgba(var(--color-coral-rgb), 0.15);
+  border-color: var(--color-coral);
+}
+
+.hero-tag-pink {
+  color: var(--color-dusty-pink);
+  background: rgba(var(--color-dusty-pink-rgb), 0.15);
+  border-color: var(--color-dusty-pink);
+}
+
+.hero-cta-wrap {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.hero-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 1.1rem 2.8rem;
+  border-radius: var(--radius-full);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 2px solid transparent;
+}
+
+.hero-cta-primary {
+  background: var(--color-coral);
+  color: var(--color-white);
+  border-color: var(--color-coral);
+}
+
+.hero-cta-primary:hover {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  border-color: var(--color-cream);
+  transform: translateY(-3px);
+}
+
+.cta-arrow {
+  display: inline-block;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.hero-cta-primary:hover .cta-arrow {
+  transform: translateX(5px);
+}
+
+.hero-cta-secondary {
+  background: transparent;
+  color: rgba(var(--color-cream-rgb), 0.7);
+  border-color: rgba(var(--color-cream-rgb), 0.25);
+}
+
+.hero-cta-secondary:hover {
+  border-color: var(--color-dusty-pink);
+  color: var(--color-dusty-pink);
+  transform: translateY(-2px);
+}
+
+.collage-card {
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+  border-radius: 20px;
+}
+
+.collage-card:hover {
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.card-dot {
+  width: 7px;
+  height: 7px;
+  background: rgba(var(--color-cream-rgb), 0.15);
+  border-radius: 50%;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-dot.active,
+.card-dot-0 {
+  background: var(--color-coral);
+  width: 24px;
+  border-radius: 4px;
+}
+
+.hero-star {
+  color: rgba(var(--color-coral-rgb), 0.65);
+  filter: none;
+}
+
+.hero-star-slow {
+  filter: none;
+}
+
+.hero-deco-1 {
+  top: 6%;
+  right: 8%;
+}
+
+.hero-deco-2 {
+  bottom: 8%;
+  left: 3%;
+}
+
+.hero-deco-3 {
+  top: 52%;
+  right: 4%;
+}
+
+.hero-deco-4 {
+  top: 16%;
+  left: 14%;
+}
+
+/* ===================================================================
+   MARQUEE — Keep brand energy
+   =================================================================== */
+.marquee-section {
+  background: var(--color-ink);
+  border-top: 1px solid rgba(var(--color-cream-rgb), 0.06);
+  border-bottom: 1px solid rgba(var(--color-cream-rgb), 0.06);
+  padding: 0.85rem 0;
+}
+
+.marquee-item {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+  color: var(--color-cream);
+  letter-spacing: 0.01em;
+  text-transform: none;
+  /* Title Case */
+}
+
+.marquee-item:hover {
+  color: var(--color-dusty-pink);
+}
+
+.marquee-section.alt {
+  background: var(--color-coral);
+  border-color: transparent;
+}
+
+.marquee-section.alt .marquee-item {
+  color: var(--color-white);
+}
+
+.marquee-section.alt .marquee-item:hover {
+  color: rgba(245, 237, 224, 0.7);
+}
+
+/* ===================================================================
+   CREATIVE SHOWCASE — Bold tile grid
+   =================================================================== */
+.creative-showcase {
+  background: var(--color-cream);
+}
+
+.cs-headline-word {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: clamp(3.5rem, 7vw, 7.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+  text-transform: none;
+  /* Title Case - Set in JSX */
+}
+
+.cs-headline-outline {
+  -webkit-text-stroke: 2.5px var(--color-coral);
+  color: transparent;
+}
+
+.cs-stat-num {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  color: var(--color-coral);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.cs-stat:nth-child(2) .cs-stat-num {
+  color: var(--color-sage);
+}
+
+.cs-stat:nth-child(3) .cs-stat-num {
+  color: var(--color-powder);
+}
+
+.cs-stat:nth-child(4) .cs-stat-num {
+  color: var(--color-sand);
+}
+
+/* Tiles */
+.cs-tile-label {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-ink);
+  letter-spacing: 0em;
+}
+
+.cs-cursor {
+  background: var(--color-coral);
+  mix-blend-mode: multiply;
+}
+
+.cs-blob-1 {
+  background: rgba(201, 97, 90, 0.1);
+}
+
+.cs-blob-2 {
+  background: rgba(139, 181, 200, 0.09);
+}
+
+.cs-cta-btn {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  border-color: var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-coral);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+}
+
+.cs-cta-btn:hover {
+  background: var(--color-coral);
+  color: var(--color-white);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* ===================================================================
+   ABOUT — Bold split layout
+   =================================================================== */
+.about {
+  background: var(--color-cream);
+}
+
+.about-heading {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+  text-transform: none;
+  /* Title Case — NOT CAPS */
+}
+
+.about-heading .highlight {
+  color: var(--color-coral);
+}
+
+.about-blob-1 {
+  background: var(--color-dusty-pink);
+  opacity: 0.08;
+}
+
+.about-blob-2 {
+  background: var(--color-powder);
+  opacity: 0.09;
+}
+
+.about-blob-3 {
+  background: var(--color-sage);
+  opacity: 0.08;
+}
+
+.about-spin-1 {
+  color: var(--color-coral);
+  opacity: 0.45;
+}
+
+.about-spin-2 {
+  color: var(--color-dusty-pink);
+  opacity: 0.4;
+}
+
+.stat-number {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  color: var(--color-coral);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  letter-spacing: -0.03em;
+}
+
+.stat-item:nth-child(2) .stat-number {
+  color: var(--color-sage);
+}
+
+.stat-item:nth-child(3) .stat-number {
+  color: var(--color-powder);
+}
+
+.stat-label {
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+}
+
+/* ===================================================================
+   SECTION HEADER (shared heading block)
+   =================================================================== */
+.section-header h2 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  text-shadow: none;
+  text-transform: none;
+  /* Title Case - Set in JSX */
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 0.92;
+}
+
+.section-header p {
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  color: rgba(245, 237, 224, 0.5);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.section-header.dark h2 {
+  color: var(--color-ink);
+}
+
+.section-header.dark p {
+  color: var(--color-muted);
+}
+
+/* ===================================================================
+   FEATURED EVENTS
+   =================================================================== */
+.featured-events {
+  background: var(--color-ink);
+}
+
+.event-card-tag {
+  background: var(--color-coral);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.event-card-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+/* ===================================================================
+   PAST EVENTS
+   =================================================================== */
+.pe-blob-1 {
+  background: var(--color-coral);
+  opacity: 0.1;
+}
+
+.pe-blob-2 {
+  background: var(--color-powder);
+  opacity: 0.08;
+}
+
+/* ===================================================================
+   ARTISTS / MAKERS
+   =================================================================== */
+.art-card-corner-tag {
+  background: var(--color-card-accent, var(--color-coral));
+  color: var(--color-white) !important;
+  font-weight: 600;
+}
+
+/* ===================================================================
+   CONTACT / NEWSLETTER
+   =================================================================== */
+.contact {
+  background: var(--color-coral);
+}
+
+.c2-heading {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+}
+
+.c2-visual-date {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  color: var(--color-dusty-pink);
+  text-shadow: none;
+  letter-spacing: -0.02em;
+}
+
+.c2-visual-card {
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.2);
+}
+
+.c2-social-tag:hover {
+  background: var(--color-ink);
+  color: var(--color-cream) !important;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.newsletter-btn {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  border-color: var(--color-ink);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.newsletter-btn:hover {
+  background: var(--color-white);
+  color: var(--color-ink);
+  border-color: var(--color-white);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.15);
+  transform: translate(-2px, -2px);
+}
+
+.newsletter-input:focus {
+  border-color: var(--color-ink);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* ===================================================================
+   ESR (Events Scroll Reveal)
+   =================================================================== */
+.esr-counter-current {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.esr-progress-fill {
+  background: var(--color-coral);
+  box-shadow: none;
+}
+
+.esr-panel-tag {
+  color: var(--accent, var(--color-coral));
+}
+
+.esr-panel-tag::before {
+  background: var(--accent, var(--color-coral));
+}
+
+/* ===================================================================
+   FOOTER — UPPERCASE wordmark (hero + footer = CAPS rule)
+   =================================================================== */
+.footer {
+  background: var(--color-ink);
+}
+
+.footer-big-text {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  /* Keep CAPS - Brand Wordmark */
+  letter-spacing: -0.02em;
+  font-size: clamp(4rem, 13vw, 13rem);
+  color: rgba(245, 237, 224, 0.03);
+  line-height: 0.85;
+}
+
+.footer-brand .footer-logo {
+  margin-bottom: var(--space-md);
+}
+
+.footer-column h4 {
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: rgba(245, 237, 224, 0.3);
+  text-transform: uppercase;
+}
+
+.footer-column a:hover {
+  color: var(--color-coral);
+}
+
+.footer-socials a:hover {
+  background: var(--color-coral);
+  border-color: var(--color-coral);
+  color: var(--color-white);
+  box-shadow: none;
+  transform: translateY(-3px);
 }

@@ -6,14 +6,14 @@ gsap.registerPlugin(ScrollTrigger)
 
 /* ─── data ─── */
 const DISCIPLINES = [
-    { label: 'Painting', count: '48 makers', icon: '🎨', color: '#FF6B4A' },
-    { label: 'Ceramics', count: '31 makers', icon: '🏺', color: '#3ECFE0' },
-    { label: 'Sculpture', count: '22 makers', icon: '🗿', color: '#C8FF2E' },
-    { label: 'Photography', count: '19 makers', icon: '📸', color: '#FF6B4A' },
-    { label: 'Textiles', count: '27 makers', icon: '🧵', color: '#3ECFE0' },
-    { label: 'Printmaking', count: '14 makers', icon: '🖨', color: '#C8FF2E' },
-    { label: 'Jewellery', count: '35 makers', icon: '💍', color: '#FF6B4A' },
-    { label: 'Digital Art', count: '11 makers', icon: '💻', color: '#3ECFE0' },
+    { label: 'Painting', count: '48 makers', icon: '🎨', color: '#C9615A' }, // coral
+    { label: 'Ceramics', count: '31 makers', icon: '🏺', color: '#8BB5C8' }, // powder
+    { label: 'Sculpture', count: '22 makers', icon: '🗿', color: '#8EBF9E' }, // sage
+    { label: 'Photography', count: '19 makers', icon: '📸', color: '#C4AB96' }, // sand
+    { label: 'Textiles', count: '27 makers', icon: '🧵', color: '#E8A5A0' }, // dusty-pink
+    { label: 'Printmaking', count: '14 makers', icon: '🖨', color: '#8EBF9E' }, // sage
+    { label: 'Jewellery', count: '35 makers', icon: '💍', color: '#C9615A' }, // coral
+    { label: 'Digital Art', count: '11 makers', icon: '💻', color: '#8BB5C8' }, // powder
 ]
 
 const STATS = [
@@ -140,7 +140,7 @@ export default function CreativeShowcase() {
                 if (cursor) {
                     gsap.to(cursor, {
                         scale: 1,
-                        background: '#FF6B4A',
+                        background: 'var(--color-coral)',
                         opacity: 0.35,
                         duration: 0.3,
                     })

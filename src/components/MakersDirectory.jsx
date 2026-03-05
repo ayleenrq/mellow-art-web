@@ -23,18 +23,18 @@ const CATEGORIES = [
    MAKERS DATA
 ───────────────────────────────────────────── */
 const MAKERS = [
-    { id: 1, name: 'Mia Chen', handle: '@mia.paints', category: 'painting', discipline: 'Painting', location: 'Fitzroy', tags: ['Abstract', 'Acrylic'], accent: '#FF6B4A', markets: 14, featured: true },
-    { id: 2, name: 'Liam Torres', handle: '@liamc.clay', category: 'ceramics', discipline: 'Ceramics', location: 'Collingwood', tags: ['Functional', 'Glazed'], accent: '#3ECFE0', markets: 9, featured: false },
-    { id: 3, name: 'Yuki Tanaka', handle: '@yukisculpts', category: 'sculpture', discipline: 'Sculpture', location: 'Brunswick', tags: ['Found Object', 'Mixed Media'], accent: '#C8FF2E', markets: 22, featured: true },
-    { id: 4, name: 'Zara Ahmed', handle: '@zaralens', category: 'photo', discipline: 'Photography', location: 'Richmond', tags: ['Documentary', 'Film'], accent: '#FF6B4A', markets: 7, featured: false },
-    { id: 5, name: 'Felix Rivera', handle: '@felixprints', category: 'print', discipline: 'Print', location: 'Northcote', tags: ['Screen Print', 'Zines'], accent: '#C8FF2E', markets: 18, featured: false },
-    { id: 6, name: 'Ada Okonkwo', handle: '@ada.weaves', category: 'textiles', discipline: 'Textiles', location: 'Prahran', tags: ['Natural Dye', 'Weaving'], accent: '#3ECFE0', markets: 31, featured: true },
-    { id: 7, name: 'Noah Kim', handle: '@noah.throws', category: 'ceramics', discipline: 'Ceramics', location: 'Carlton', tags: ['Porcelain', 'Minimal'], accent: '#FF6B4A', markets: 12, featured: false },
-    { id: 8, name: 'Elsa Johansson', handle: '@elsapaints', category: 'painting', discipline: 'Painting', location: 'South Yarra', tags: ['Oil', 'Landscape'], accent: '#C8FF2E', markets: 6, featured: false },
-    { id: 9, name: 'Omar Farouk', handle: '@omarrings', category: 'jewellery', discipline: 'Jewellery', location: 'Fitzroy North', tags: ['Goldsmith', 'Custom'], accent: '#FF6B4A', markets: 25, featured: false },
-    { id: 10, name: 'Priya Nair', handle: '@priyadesigns', category: 'digital', discipline: 'Digital Art', location: 'Abbotsford', tags: ['Generative', 'Illustration'], accent: '#3ECFE0', markets: 4, featured: true },
-    { id: 11, name: 'Marco Pelli', handle: '@marcopelli', category: 'sculpture', discipline: 'Sculpture', location: 'Kensington', tags: ['Marble', 'Resin'], accent: '#C8FF2E', markets: 3, featured: false },
-    { id: 12, name: 'Simone Hall', handle: '@simones.lens', category: 'photo', discipline: 'Photography', location: 'St Kilda', tags: ['Analogue', 'Darkroom'], accent: '#FF6B4A', markets: 11, featured: false },
+    { id: 1, name: 'Mia Chen', handle: '@mia.paints', category: 'painting', discipline: 'Painting', location: 'Fitzroy', tags: ['Abstract', 'Acrylic'], accent: '#C9615A', markets: 14, featured: true },
+    { id: 2, name: 'Liam Torres', handle: '@liamc.clay', category: 'ceramics', discipline: 'Ceramics', location: 'Collingwood', tags: ['Functional', 'Glazed'], accent: '#8BB5C8', markets: 9, featured: false },
+    { id: 3, name: 'Yuki Tanaka', handle: '@yukisculpts', category: 'sculpture', discipline: 'Sculpture', location: 'Brunswick', tags: ['Found Object', 'Mixed Media'], accent: '#8EBF9E', markets: 22, featured: true },
+    { id: 4, name: 'Zara Ahmed', handle: '@zaralens', category: 'photo', discipline: 'Photography', location: 'Richmond', tags: ['Documentary', 'Film'], accent: '#C4AB96', markets: 7, featured: false },
+    { id: 5, name: 'Felix Rivera', handle: '@felixprints', category: 'print', discipline: 'Print', location: 'Northcote', tags: ['Screen Print', 'Zines'], accent: '#C9615A', markets: 18, featured: false },
+    { id: 6, name: 'Ada Okonkwo', handle: '@ada.weaves', category: 'textiles', discipline: 'Textiles', location: 'Prahran', tags: ['Natural Dye', 'Weaving'], accent: '#E8A5A0', markets: 31, featured: true },
+    { id: 7, name: 'Noah Kim', handle: '@noah.throws', category: 'ceramics', discipline: 'Ceramics', location: 'Carlton', tags: ['Porcelain', 'Minimal'], accent: '#8BB5C8', markets: 12, featured: false },
+    { id: 8, name: 'Elsa Johansson', handle: '@elsapaints', category: 'painting', discipline: 'Painting', location: 'South Yarra', tags: ['Oil', 'Landscape'], accent: '#C9615A', markets: 6, featured: false },
+    { id: 9, name: 'Omar Farouk', handle: '@omarrings', category: 'jewellery', discipline: 'Jewellery', location: 'Fitzroy North', tags: ['Goldsmith', 'Custom'], accent: '#C4AB96', markets: 25, featured: false },
+    { id: 10, name: 'Priya Nair', handle: '@priyadesigns', category: 'digital', discipline: 'Digital Art', location: 'Abbotsford', tags: ['Generative', 'Illustration'], accent: '#8BB5C8', markets: 4, featured: true },
+    { id: 11, name: 'Marco Pelli', handle: '@marcopelli', category: 'sculpture', discipline: 'Sculpture', location: 'Kensington', tags: ['Marble', 'Resin'], accent: '#8EBF9E', markets: 3, featured: false },
+    { id: 12, name: 'Simone Hall', handle: '@simones.lens', category: 'photo', discipline: 'Photography', location: 'St Kilda', tags: ['Analogue', 'Darkroom'], accent: '#C4AB96', markets: 11, featured: false },
 ]
 
 /* ─────────────────────────────────────────────

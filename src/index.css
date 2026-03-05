@@ -1,37 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
 
-/* ===== DESIGN TOKENS ===== */
+/* ===================================================================
+   MELLOW ART — Design System
+   Concept: Bold · Dynamic · Playful — within brand palette
+   Inspired by: Airborne Studio / ThreeSixtyEight energy
+   Constraint: Strict Mellow Art muted brand palette only
+   =================================================================== */
+
 :root {
-  /* Core palette — bold, energetic, DIKO-inspired */
-  --color-primary: #E85D2F;
-  /* burnt orange     */
-  --color-accent: #FF6B4A;
-  /* vivid coral      */
-  --color-cream: #FFF5E1;
-  /* warm cream       */
-  --color-electric: #3ECFE0;
-  /* electric cyan    */
-  --color-lime: #C8FF2E;
-  /* acid lime        */
-  --color-hot-pink: #FF2D78;
-  /* hot pink         */
-  --color-yellow: #FFDD00;
-  /* electric yellow  */
-  --color-violet: #7B2FBE;
-  /* deep violet      */
-  --color-dark: #0E0E0E;
+  /* ── Brand Palette (HEX) ── */
+  --color-ink: #1F1F1F;
+  --color-coral: #C9615A;
+  --color-dusty-pink: #E8A5A0;
+  --color-sage: #8EBF9E;
+  --color-powder: #8BB5C8;
+  --color-sand: #C4AB96;
+  --color-cream: #F5EDE0;
   --color-white: #FFFFFF;
-  --color-muted: #888888;
-  --color-ink: #1A1A1A;
-  /* near-black       */
 
-  /* Typography */
-  --font-handdrawn: 'Syne', sans-serif;
-  --font-bold: 'Syne', sans-serif;
-  --font-display: 'Syne', sans-serif;
+  /* ── Brand Palette (RGB for transparency) ── */
+  --color-ink-rgb: 31, 31, 31;
+  --color-coral-rgb: 201, 97, 90;
+  --color-dusty-pink-rgb: 232, 165, 160;
+  --color-sage-rgb: 142, 191, 158;
+  --color-powder-rgb: 139, 181, 200;
+  --color-sand-rgb: 196, 171, 150;
+  --color-cream-rgb: 245, 237, 224;
+
+  /* ── Semantic aliases ── */
+  --color-dark: var(--color-ink);
+  --color-primary: var(--color-coral);
+  --color-accent: var(--color-dusty-pink);
+  --color-muted: #7A7068;
+  /* warm mid-grey              */
+  --color-surface: #252320;
+  /* warm dark surface          */
+
+  /* ── Single font family ── */
+  --font-display: 'Outfit', sans-serif;
+  --font-bold: 'Outfit', sans-serif;
+  --font-handdrawn: 'Outfit', sans-serif;
   --font-body: 'Outfit', sans-serif;
 
-  /* Spacing (8px grid) */
+  /* ── Spacing (8px grid) ── */
   --space-xs: 0.5rem;
   --space-sm: 1rem;
   --space-md: 1.5rem;
@@ -42,13 +53,14 @@
   --space-4xl: 8rem;
   --space-5xl: 12rem;
 
-  /* Border Radius */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  /* ── Border Radius ── */
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
   --radius-full: 999px;
 
-  /* Transitions */
+  /* ── Transitions ── */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -56,13 +68,15 @@
   --transition-base: 0.4s var(--ease-out);
   --transition-slow: 0.8s var(--ease-out);
 
-  /* Z-index */
+  /* ── Z-index ── */
   --z-navbar: 1000;
   --z-overlay: 900;
   --z-floating: 100;
 }
 
-/* ===== GLOBAL RESET ===== */
+/* ===================================================================
+   GLOBAL RESET
+   =================================================================== */
 *,
 *::before,
 *::after {
@@ -109,220 +123,106 @@ button {
   font-family: inherit;
 }
 
-/* ===== TYPOGRAPHY ===== */
-
-/* h1/h2 use the hand-drawn font — primary DIKO gesture */
-h1,
-h2 {
-  font-family: var(--font-handdrawn);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: 0.01em;
-}
-
-h3,
-h4 {
-  font-family: var(--font-bold);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: 0.01em;
-}
+/* ===================================================================
+   TYPOGRAPHY HIERARCHY
+   
+   Rule:  Hero + Footer wordmarks  = UPPERCASE
+          Section headings         = Title Case
+          Body / labels            = sentence case
+   =================================================================== */
 
 h1 {
-  font-size: clamp(3.5rem, 10vw, 9rem);
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.90;
+  letter-spacing: -0.02em;
+  font-size: clamp(4rem, 12vw, 10rem);
 }
 
 h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
   font-size: clamp(2.5rem, 6vw, 5rem);
 }
 
 h3 {
-  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-family: var(--font-bold);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
 }
 
 h4 {
-  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-family: var(--font-bold);
+  font-weight: 600;
+  line-height: 1.2;
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
 }
 
 p {
-  font-size: clamp(1rem, 1.2vw, 1.15rem);
-  line-height: 1.7;
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.75;
   color: var(--color-muted);
 }
 
-/* ===== UTILITY TEXT CLASSES ===== */
-.text-accent {
-  color: var(--color-accent);
+/* ===================================================================
+   UTILITIES
+   =================================================================== */
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.section-padding {
+  padding: var(--space-5xl) 0;
+}
+
+/* Brand colour utilities */
+.text-coral {
+  color: var(--color-coral);
+}
+
+.text-pink {
+  color: var(--color-dusty-pink);
+}
+
+.text-sage {
+  color: var(--color-sage);
+}
+
+.text-powder {
+  color: var(--color-powder);
+}
+
+.text-sand {
+  color: var(--color-sand);
 }
 
 .text-cream {
   color: var(--color-cream);
 }
 
-.text-primary {
-  color: var(--color-primary);
+.text-muted {
+  color: var(--color-muted);
 }
 
-.text-yellow {
-  color: var(--color-yellow);
+.text-dark {
+  color: var(--color-dark);
 }
 
-.text-pink {
-  color: var(--color-hot-pink);
-}
+/* ===================================================================
+   KEYFRAME ANIMATIONS
+   =================================================================== */
 
-/* Hand-drawn override — key DIKO element */
-.hand {
-  font-family: var(--font-handdrawn) !important;
-  letter-spacing: 0.01em !important;
-}
-
-.bold-display {
-  font-family: var(--font-bold) !important;
-}
-
-/* ===== KEYFRAME ANIMATIONS ===== */
-
-/* Friendly wobble */
-@keyframes wobble {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  15% {
-    transform: rotate(-3deg) scale(1.05);
-  }
-
-  30% {
-    transform: rotate(3deg) scale(1.02);
-  }
-
-  45% {
-    transform: rotate(-2deg);
-  }
-
-  60% {
-    transform: rotate(2deg);
-  }
-
-  75% {
-    transform: rotate(-1deg);
-  }
-
-  100% {
-    transform: rotate(0deg);
-  }
-}
-
-/* Gentle float with slight tilt */
-@keyframes floatBounce {
-
-  0%,
-  100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-
-  33% {
-    transform: translateY(-12px) rotate(2deg);
-  }
-
-  66% {
-    transform: translateY(-6px) rotate(-1.5deg);
-  }
-}
-
-/* Colour cycling through brand palette */
-@keyframes colorPop {
-
-  0%,
-  100% {
-    color: var(--color-accent);
-  }
-
-  25% {
-    color: var(--color-hot-pink);
-  }
-
-  50% {
-    color: var(--color-yellow);
-  }
-
-  75% {
-    color: var(--color-lime);
-  }
-}
-
-/* Brush-stroke reveal */
-@keyframes brushStroke {
-  0% {
-    clip-path: inset(0 100% 0 0);
-    opacity: 1;
-  }
-
-  100% {
-    clip-path: inset(0 0% 0 0);
-    opacity: 1;
-  }
-}
-
-/* Micro-jitter for hand-drawn feel */
-@keyframes jitter {
-
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-
-  10% {
-    transform: translate(-1px, 1px) rotate(-0.5deg);
-  }
-
-  20% {
-    transform: translate(1px, -1px) rotate(0.5deg);
-  }
-
-  30% {
-    transform: translate(-1px, 0) rotate(-0.3deg);
-  }
-
-  40% {
-    transform: translate(1px, 1px) rotate(0.3deg);
-  }
-
-  50% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-}
-
-/* Continuous spin — star/asterisk decorations */
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Pulse glow */
-@keyframes pulseGlow {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.65;
-    box-shadow: 0 0 32px 12px currentColor;
-  }
-}
-
-/* Bold pop-in from below + skew */
+/* Bold pop-in */
 @keyframes skewPop {
   0% {
-    transform: translateY(60px) skewY(4deg) scale(0.9);
+    transform: translateY(70px) skewY(4deg) scale(0.88);
     opacity: 0;
   }
 
@@ -337,7 +237,35 @@ p {
   }
 }
 
-/* Horizontal slide in */
+/* Floating */
+@keyframes floatBounce {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  40% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
+
+  70% {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+}
+
+/* Continuous spin */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Stagger slide in */
 @keyframes marchIn {
   from {
     transform: translateX(-40px);
@@ -350,118 +278,174 @@ p {
   }
 }
 
-/* ===== UTILITY CLASSES ===== */
-.container {
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 var(--space-lg);
+/* Grain shift */
+@keyframes grainShift {
+  0% {
+    background-position: 0% 0%;
+  }
+
+  20% {
+    background-position: -15% 5%;
+  }
+
+  40% {
+    background-position: -5% 25%;
+  }
+
+  60% {
+    background-position: 15% 0%;
+  }
+
+  80% {
+    background-position: 3% 35%;
+  }
+
+  100% {
+    background-position: 0% 0%;
+  }
 }
 
-.section-padding {
-  padding: var(--space-5xl) 0;
+/* Reveal */
+@keyframes revealUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
-/* Spinning star decoration (DIKO staple) */
-.diko-star {
+/* Sticker bounce (for playful tags) */
+@keyframes stickerBounce {
+
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  25% {
+    transform: rotate(-2deg) scale(1.04);
+  }
+
+  75% {
+    transform: rotate(1.5deg) scale(1.02);
+  }
+}
+
+/* ===================================================================
+   DECORATIVE HELPERS
+   =================================================================== */
+
+/* Spinning star / asterisk — brand signature */
+.brand-star {
   display: inline-block;
-  animation: spin 8s linear infinite;
-  color: var(--color-yellow);
+  animation: spin 12s linear infinite;
   line-height: 1;
+  color: var(--color-coral);
 }
 
-.diko-star--fast {
-  animation-duration: 4s;
+.brand-star--slow {
+  animation-duration: 20s;
 }
 
-.diko-star--slow {
-  animation-duration: 14s;
+.brand-star--fast {
+  animation-duration: 6s;
 }
 
-.diko-star--pink {
-  color: var(--color-hot-pink);
-}
-
-.diko-star--lime {
-  color: var(--color-lime);
-}
-
-.diko-star--ccw {
+.brand-star--ccw {
   animation-direction: reverse;
 }
 
-/* ===== DECORATIVE SHAPES ===== */
-.shape {
-  position: absolute;
-  pointer-events: none;
-  z-index: var(--z-floating);
+.brand-star--sage {
+  color: var(--color-sage);
 }
 
-.shape-circle {
-  border-radius: 50%;
+.brand-star--powder {
+  color: var(--color-powder);
 }
 
-.shape-blob {
-  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+.brand-star--pink {
+  color: var(--color-dusty-pink);
 }
 
-/* ===== BUTTON STYLES ===== */
+/* ===================================================================
+   BUTTON SYSTEM
+   =================================================================== */
+
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
-  font-family: var(--font-);
-  font-weight: 800;
-  font-size: 1rem;
-  padding: 1rem 2.5rem;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.9rem 2rem;
   border-radius: var(--radius-full);
   transition: all var(--transition-base);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  position: relative;
-  overflow: hidden;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
+/* ── Solid coral ── */
 .btn-primary {
-  background: var(--color-yellow);
-  color: var(--color-dark);
-  border: 3px solid var(--color-dark);
-  box-shadow: 4px 4px 0 var(--color-dark);
+  background: var(--color-coral);
+  color: var(--color-white);
+  border: 2px solid var(--color-coral);
 }
 
 .btn-primary:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--color-dark);
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  transform: translateY(-3px);
 }
 
+/* ── Ghost on dark ── */
 .btn-outline {
   background: transparent;
-  color: var(--color-primary);
-  border: 3px solid var(--color-primary);
-  box-shadow: 3px 3px 0 var(--color-primary);
+  color: var(--color-cream);
+  border: 2px solid rgba(245, 237, 224, 0.35);
 }
 
 .btn-outline:hover {
-  background: var(--color-primary);
+  border-color: var(--color-dusty-pink);
+  color: var(--color-dusty-pink);
+  transform: translateY(-2px);
+}
+
+/* ── Ink filled ── */
+.btn-ink {
+  background: var(--color-ink);
   color: var(--color-cream);
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 var(--color-primary);
+  border: 2px solid var(--color-ink);
 }
 
-.btn-arrow::after {
-  content: '→';
+.btn-ink:hover {
+  background: var(--color-coral);
+  border-color: var(--color-coral);
+  transform: translateY(-3px);
+}
+
+/* Arrow helper */
+.btn .arrow {
   display: inline-block;
-  transition: transform var(--transition-fast);
+  transition: transform 0.25s var(--ease-out);
 }
 
-.btn-arrow:hover::after {
+.btn:hover .arrow {
   transform: translateX(4px);
 }
 
-/* ===== SCROLL REVEAL HELPERS ===== */
+/* ===================================================================
+   SCROLL REVEAL
+   =================================================================== */
 .reveal {
   opacity: 0;
   transform: translateY(40px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
 }
 
 .reveal.active {
@@ -469,8 +453,10 @@ p {
   transform: translateY(0);
 }
 
-/* ===== SELECTION — yellow like DIKO ===== */
+/* ===================================================================
+   SELECTION
+   =================================================================== */
 ::selection {
-  background: var(--color-yellow);
-  color: var(--color-dark);
+  background: var(--color-coral);
+  color: var(--color-white);
 }

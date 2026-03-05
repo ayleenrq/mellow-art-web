@@ -10,49 +10,49 @@ const ARTISTS = [
     {
         name: 'Mia Chen',
         discipline: 'Painter',
-        accent: '#FF2D78',
+        accent: '#C9615A', // coral
         image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop&crop=face',
     },
     {
         name: 'Liam Torres',
         discipline: 'Ceramicist',
-        accent: '#FFDD00',
+        accent: '#8BB5C8', // powder
         image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face',
     },
     {
         name: 'Yuki Tanaka',
         discipline: 'Sculptor',
-        accent: '#3ECFE0',
+        accent: '#8EBF9E', // sage
         image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face',
     },
     {
         name: 'Zara Ahmed',
         discipline: 'Photographer',
-        accent: '#C8FF2E',
+        accent: '#C4AB96', // sand
         image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop&crop=face',
     },
     {
         name: 'Felix Rivera',
         discipline: 'Printmaker',
-        accent: '#FF6B4A',
+        accent: '#E8A5A0', // pink
         image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&crop=face',
     },
     {
         name: 'Ada Okonkwo',
         discipline: 'Textile',
-        accent: '#7B2FBE',
+        accent: '#C9615A', // coral
         image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&h=400&fit=crop&crop=face',
     },
     {
         name: 'Noah Kim',
         discipline: 'Ceramicist',
-        accent: '#FFDD00',
+        accent: '#8BB5C8', // powder
         image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face',
     },
     {
         name: 'Elsa Johansson',
         discipline: 'Painter',
-        accent: '#FF2D78',
+        accent: '#E8A5A0', // pink
         image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face',
     },
 ]

@@ -93,8 +93,8 @@ export default function About() {
                         {/* Brush stroke underline decoration */}
                         <svg className="about-brush" viewBox="0 0 280 18" preserveAspectRatio="none">
                             <path d="M2 14 C40 6, 100 16, 160 10 C220 4, 260 14, 278 12"
-                                stroke="var(--color-hot-pink)" strokeWidth="6" fill="none"
-                                strokeLinecap="round" opacity="0.9" />
+                                stroke="var(--color-coral)" strokeWidth="6" fill="none"
+                                strokeLinecap="round" opacity="0.75" />
                         </svg>
                     </div>
 

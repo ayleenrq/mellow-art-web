@@ -4,12 +4,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/* Floating decoration shapes rendered as SVG blobs */
+/* Floating decoration shapes — brand muted tones only */
 const BLOBS = [
-    { cx: '15%', cy: '20%', r: 80, color: '#FF2D78', blur: 60, delay: 0 },
-    { cx: '85%', cy: '70%', r: 100, color: '#7B2FBE', blur: 80, delay: 1.2 },
-    { cx: '70%', cy: '15%', r: 60, color: '#3ECFE0', blur: 50, delay: 0.6 },
-    { cx: '30%', cy: '80%', r: 55, color: '#C8FF2E', blur: 40, delay: 1.8 },
+    { cx: '15%', cy: '20%', r: 80, color: '#E8A5A0', blur: 60, delay: 0 }, // dusty-pink
+    { cx: '85%', cy: '70%', r: 100, color: '#8EBF9E', blur: 80, delay: 1.2 }, // sage
+    { cx: '70%', cy: '15%', r: 60, color: '#8BB5C8', blur: 50, delay: 0.6 }, // powder
+    { cx: '30%', cy: '80%', r: 55, color: '#C4AB96', blur: 40, delay: 1.8 }, // sand
 ]
 
 export default function Contact() {
@@ -134,7 +134,7 @@ export default function Contact() {
                     <div className="contact-left">
 
                         {/* Spinning star accent */}
-                        <span className="c2-star diko-star diko-star--pink" aria-hidden="true">✦</span>
+                        <span className="c2-star brand-star brand-star--pink" aria-hidden="true">✦</span>
 
                         <h2 className="c2-heading">
                             <span className="c2-heading-word">Stay</span>
@@ -150,9 +150,9 @@ export default function Contact() {
 
                             {submitted ? (
                                 <div className="c2-success">
-                                    <span className="diko-star">✦</span>
+                                    <span className="brand-star">✦</span>
                                     You're in! Check your inbox.
-                                    <span className="diko-star diko-star--pink diko-star--ccw">✦</span>
+                                    <span className="brand-star brand-star--pink brand-star--ccw">✦</span>
                                 </div>
                             ) : (
                                 <form className="newsletter-form" onSubmit={handleSubmit}>
